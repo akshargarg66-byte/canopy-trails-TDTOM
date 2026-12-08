@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Canopy Trails</title>
+<title>Canopy Trails: off-the-feed nature trips, fully planned</title>
+<meta name="description" content="Canopy Trails runs small-group ecotourism trips in India that pair famous landscapes with community-run places you won't find online, checked in person and fully planned.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -333,7 +334,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
     <div class="art" data-k="hero"></div>
     <div class="slides" id="slides"></div>
     <div class="inner">
-      <span class="tag">Small-group nature trips across India</span>
+      <span class="tag">Off-the-feed nature trips across India</span>
       <h1>Your eco-adventure,<br><em>fully planned.</em></h1>
       <p class="rotline">This season, <span class="rot" id="rot">sleep in a fossil village in Meghalaya</span>.</p>
       <p>Nature trips to places you won't find on your feed. We find them, check them in person and plan everything: small groups, local hosts, published costs.</p>
@@ -425,7 +426,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
     <div class="wrap g2">
       <div>
         <h2>Built for how people want to travel next</h2>
-        <p class="lede">The BBC's forecast of seven travel trends for 2027 names two that sit at the heart of every Canopy Trails trip.</p>
+        <p class="lede">The BBC's forecast of seven travel trends for 2027 names two that shape how Canopy Trails designs its trips.</p>
         <h3>Fantasy over reality</h3>
         <p>Travellers are seeking places shaped by myth and folklore. In Meghalaya, the Khasi legends of sacred groves, serpents and waterfalls are not a show: they are the reason forests survive. Our Myths of the Mist trip follows them, story by story.</p>
         <h3>The rise of the hobby holiday</h3>
@@ -659,7 +660,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 
   <div class="band" id="critique">
     <div class="wrap">
-      <span class="eyebrow">Six criticisms, six rules</span>
+      <span class="eyebrow">Seven criticisms, seven rules</span>
       <h2>The criticism is fair. <em>Here is our answer.</em></h2>
       <p class="lede">Pick a criticism to see the rule we follow and how it is checked.</p>
       <div class="tabs" style="margin-top:24px">
@@ -756,6 +757,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
           <li>That you will see a tiger, or any animal. We design trips to be worth it without one.</li>
           <li>That a partner is "eco" because they say so. Partners are scored before we sign them.</li>
           <li>Any green figure we cannot show you.</li>
+          <li>That a place is "undiscovered" or that you will be its only visitors. We say "off the usual circuit", because that is what we can promise.</li>
         </ul>
       </div>
       <div>
@@ -997,7 +999,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 
 <!-- CONTACT -->
 <section class="view" id="v-contact">
-  <div class="band dark has-bg"><div class="art bg" data-k="binoc"></div><div class="wrap"><span class="tag">Contact</span><h1>Plan a trip with a naturalist</h1><p class="lede">We reply within four working hours with an itinerary, price and dates.</p></div></div>
+  <div class="band dark has-bg"><div class="art bg" data-k="binoc"></div><div class="wrap"><span class="tag">Contact</span><h1>Plan a trip off the usual circuit</h1><p class="lede">We reply within four working hours with an itinerary, price and dates.</p></div></div>
   <div class="band"><div class="wrap g2" style="align-items:start">
     <form class="card" id="cForm"><div class="body">
       <label for="cName">Name</label><input id="cName" required>
@@ -1022,7 +1024,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 <footer class="band">
   <div class="wrap">
     <div class="cols">
-      <div><a class="logo" href="#home" style="color:#fff;padding:0">Canopy Trails</a><p class="small" style="margin-top:10px">Your eco-adventure, fully planned. Naturalist-led small-group trips across four Indian regions.</p></div>
+      <div><a class="logo" href="#home" style="color:#fff;padding:0">Canopy Trails</a><p class="small" style="margin-top:10px">Your eco-adventure, fully planned. Off-the-feed nature trips, checked in person, across four Indian regions.</p></div>
       <div><h3>Trips</h3><a href="#mist">Myths of the Mist</a><a href="#tiger">Tiger Country Field School</a><a href="#kumaon">Birds of Kumaon</a><a href="#agumbe">Rainforest Nights</a></div>
       <div><h3>Company</h3><a href="#about">About</a><a href="#how-we-work">How we work</a><a href="#code">The Canopy Code</a><a href="#market">Market</a><a href="#field-programs">Field Programs</a></div>
       <div><h3>Help</h3><a href="#faq">FAQ</a><a href="#policies">Policies</a><a href="#contact">Contact</a><a href="#planner">Find my trip</a></div>
@@ -1260,7 +1262,7 @@ const RISKS=[['Slip or fall on steep steps','Nongriat trek','Fitness stated at b
 document.querySelector('#risks tbody').innerHTML=RISKS.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
 const COMMIT=[['40%+','of every trip\'s cost paid to businesses owned in the host area','Supplier invoices tagged local or not'],['12','travellers at most on an expedition; field programs split into groups of 15','Rooming lists'],['2%','of every booking to the region\'s conservation partner','Annual transfer statement'],['0','single-use plastic bottles: steel bottles in every kit','Naturalist end-of-trip checklist'],['100%','of trip species lists shared to eBird or iNaturalist','Checklist links in each trip report']];
 document.getElementById('commit').innerHTML=COMMIT.map(([n,a,b])=>`<div class="card"><div class="body"><span style="font:650 40px Fraunces,serif;color:var(--moss)">${esc(n)}</span><p style="margin:0">${esc(a)}</p><p class="note" style="margin:0">Measured by: ${esc(b)}</p></div></div>`).join('');
-const TEAM=[['Head of Product and Partnerships','Designs and tests every itinerary; signs rate agreements with homestays, transport and local guides.'],['Head of Operations and Safety','Owns every departure: permits, rosters, safety procedures and incident handling.'],['Head of Sales and Marketing','Runs the website, social media and university outreach; turns enquiries into trips.'],['Head of Finance and Technology','Costing, pricing, GST, payments and the booking system.']];
+const TEAM=[['Head of Product and Partnerships','Scouts and scores new places for the Canopy Atlas, designs every itinerary, and signs rate agreements with homestays, transport and local guides.'],['Head of Operations and Safety','Owns every departure: permits, rosters, safety procedures and incident handling.'],['Head of Sales and Marketing','Runs the website, social media and university outreach; turns enquiries into trips.'],['Head of Finance and Technology','Costing, pricing, GST, payments and the booking system.']];
 document.getElementById('team').innerHTML=TEAM.map(([a,b])=>`<div class="card"><div class="body"><div style="width:56px;height:56px;border-radius:50%;background:var(--moss);display:grid;place-items:center;color:#fff;font:650 22px Fraunces,serif">${a.split(' ')[2][0]}</div><h3 style="margin-top:8px">${esc(a)}</h3><p class="small" style="margin:0">${esc(b)}</p></div></div>`).join('');
 const FAQ=[['How fit do I need to be?','Each trip page states its fitness level. Birds of Kumaon is easy. Myths of the Mist includes one long day of about 3,500 steps down to Nongriat and back up. Rainforest Nights involves wet, uneven trails at night.'],['Can I join on my own?','Yes. Most of our travellers come solo or in pairs. We pair solo travellers of the same gender in twin rooms; a single room can be arranged where available at extra cost.'],['Is GST included in the price?','No. Prices are before GST, which is 5% on tour packages. Each trip page shows the total with GST.'],['What is included?','Stays, all meals, transport from the gateway city, the naturalist, local guides, entry and safari fees, a field kit and travel insurance. Travel to the gateway city is not included.'],['Will I definitely see a tiger?','No one can promise that, and we never will. The Satpura program is built so the trip is worth it without a sighting: tracks, birds, the river and the forest itself.'],['Do you run trips in the monsoon?','Yes, monsoon editions run in Agumbe (frog breeding season) and in Meghalaya for waterfalls. Central Indian parks close from July to September.'],['What happens if a trip is cancelled?','If we cancel because the minimum group is not met or a park closes, you get a full refund or a free move to another date.'],['Do I need my own binoculars or camera?','No. Loaner binoculars come with Birds of Kumaon. Any phone camera works for the optional photography sessions; bring your own camera if you have one.'],['How do you choose your local partners?','Every partner is scored on safety, local ownership, environmental practice, service and fair terms. We sign only those averaging 3.5 out of 5 or more.'],['Isn\'t ecotourism just greenwashing?','Often it is, which is why we publish numbers instead of labels. Every trip page shows where each rupee goes, the Canopy Code page lists our caps and rules, and we publish five measured figures each year. We never claim a trip is carbon neutral or has zero impact.'],['Don\'t more tourists harm the forest?','Yes, beyond a point. That is why every trip has a hard cap per group and per season, and why we favour buffer zones, quieter reserves and off-peak dates over the busiest core zones. When a season sells out, we do not add departures.'],['Why not book an eco-resort directly?','You can, if you can find it. Many of the places we use have no website or online booking. We find them, check them in person, and add everything around them: a naturalist, local guides, permits, transport, insurance and a safety plan.'],['What does "Found by Canopy" mean?','A place from our Canopy Atlas that most travellers will not find online, such as Mawlyngbna in Meghalaya or Chaafi village in Kumaon. Every trip has at least one, and each was visited and scored by our team before it went on an itinerary.'],['Do I have to attend the naturalist sessions?','No. Expeditions offer optional sessions, such as frog walks or bird photography, for anyone who wants more depth. Skip them and enjoy the evening. Field Programs for colleges are learning-led by design.'],['Can my college book a custom program?','Yes. Field Programs are built for groups of 20 to 30 students, with two faculty places free. Request a proposal on the Field Programs page.']];
 const fl=document.getElementById('faqList');fl.innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
@@ -1274,6 +1276,7 @@ const CRIT=[
  ['The money never reaches local people','Leakage','Local first. At least 40% of every trip\'s cost goes to businesses owned in the host area: homestays, guides and drivers.',['A guide from the local community on every trip, paid a fixed fee per day.','Partners are scored on local ownership before we sign them.','2% of every booking goes to a named conservation partner in that region.'],'#ledger','See the local share'],
  ['Tourists disturb wildlife','Disturbance','A written field code, briefed before every trip and enforced by the naturalist.',['No baiting, no playback calls, no handling of animals.','Red-filter torches on night walks; no flash at close range.','No chasing sightings and no crowding around other vehicles.'],'#fieldcode','Read the field code'],
  ['Anyone can call themselves an eco operator','Credibility','Outside checks, not self-praise.',['We will seek Ministry of Tourism approval; approved operators sign a pledge on Safe & Honourable Tourism and Sustainable Tourism.','We are working toward Travel for LiFE certification.','Every trip\'s species list goes to eBird or iNaturalist, where anyone can see it.'],'#checks','See the roadmap'],
+ ['Taking tourists to hidden places will spoil them','Off-the-feed risk','A place stays quiet because we keep it that way: hosts set the cap, and we never publish the Atlas.',['Each Atlas host sets its own nightly and seasonal guest limit, and we book below it.','We do not publish Atlas locations or tag them on social media; travellers are asked to do the same.','If a host or village asks us to reduce numbers or pause visits, we do, and we move departures elsewhere.'],'#atlas','How the Atlas works'],
  ['Tour operators are just middlemen','Value added','We do what neither side can do alone: find and check hidden places, and bring them the right travellers.',['Every place in the Canopy Atlas is visited in person and scored before anyone books it.','Hosts with no website get bookings, advance payment and photos; travellers get one booking for permits, stays, transport, insurance and a safety plan.','From Year 2, the Canopy Naturalist Fellowship trains local young people as paid naturalists.'],'#atlas','See the Canopy Atlas']];
 const ct=document.getElementById('critTabs'),cp=document.getElementById('critPanel');
 ct.innerHTML=CRIT.map((c,i)=>`<button role="tab" id="ctab${i}" aria-controls="critPanel" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(c[0])}<small>${esc(c[1])}</small></button>`).join('');
@@ -1355,7 +1358,7 @@ function route(){let h=decodeURIComponent(location.hash.slice(1))||'home';let ta
  else{if(!VIEWS.includes(h))h='home';const v=document.getElementById('v-'+h);v.classList.add('on');paintArt(v);armView(v)}
  document.querySelectorAll('.links a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h||(trip&&a.getAttribute('href')===(trip.line==='Expedition'?'#expeditions':'#field-programs'))?'page':'false'));
  if(target){const el=document.getElementById(target);requestAnimationFrame(()=>el&&el.scrollIntoView())}else window.scrollTo(0,0);
- document.title=(trip?trip.name+' · ':'')+'Canopy Trails';}
+ document.title=trip?trip.name+' · Canopy Trails':'Canopy Trails: off-the-feed nature trips, fully planned';}
 window.addEventListener('hashchange',route);
 route();
 }
