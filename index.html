@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canopy Trails</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a naturalist's field journal written for curious young travellers: warm, exact, never salesy.
+   IDEA: the site behaves like a trail map plus field notebook: every trip is a page of observations, days, skills and costs.
+   PICTURE: layered landscape scenes per region (mist hills, tiger country, Himalayan ridge, rainforest night), with photo slots on top.
+   COLOUR and TYPE: deep canopy green field, moss support, lichen-yellow accent; Fraunces for titles, Manrope for text.
+   LAYOUT: full-bleed scene bands, content to 1240px, cards in wrapping grids, one column below 600px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f7f1,#0d1a12);--ink:light-dark(#14231a,#e7eee6);--soft:light-dark(#4a5b4f,#a9bbad);
+--card:light-dark(#ffffff,#13261a);--line:light-dark(#d9e2d6,#24402c);
+--deep:#10291b;--deep2:#173823;--moss:light-dark(#3f6b3a,#7fae74);--lichen:#d9c158;--lichen-ink:#1a2a10;--clay:#c9663f;
+--pale:light-dark(#e8efe3,#162d1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(36px,5.6vw,64px)}h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:clamp(20px,2vw,24px)}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--soft)}
+.dark{background:var(--deep);color:#e9f0e6}.dark .lede,.dark .muted{color:#b5c8b7}
+.pale{background:var(--pale)}
+.muted{color:var(--soft)}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid transparent;font:600 16px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lichen);outline-offset:2px}
+.btn-a{background:var(--lichen);color:var(--lichen-ink)}
+.btn-o{border-color:currentColor;background:transparent;color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(8px);color:#eef3ea}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:650 21px Fraunces,serif;color:#fff}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;color:#dfe9db}
+.links a:hover,.links a[aria-current=page]{background:#ffffff1a;color:#fff}
+.menu-btn{display:none;margin-left:auto;background:none;border:2px solid #ffffff55;color:#fff;border-radius:10px;min-height:44px;padding:0 14px;font:600 15px Manrope,system-ui,sans-serif}
+@media(max-width:980px){.menu-btn{display:block}.links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--deep);padding:8px 16px 16px}.links.open{display:flex}.nav .cta{display:none}}
+/* scenes */
+.art{position:relative;overflow:hidden;background:var(--deep2)}
+.art>svg,.art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.art[data-k=tiger]>img{object-position:50% 22%}.art[data-k=kumaon]>img{object-position:50% 40%}
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff}
+.hero .art{position:absolute;inset:0}
+.hero .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b1a1055 0%,#0b1a1000 28%,#0b1a10e0 88%)}
+.hero .inner{position:relative;z-index:2;padding:clamp(28px,6vw,80px) max(5vw,16px);max-width:1240px;margin:0 auto;width:100%}
+.hero p{color:#e4ede1;font-size:clamp(17px,1.7vw,21px)}
+.tag{display:inline-block;padding:5px 12px;border-radius:999px;background:#ffffff26;font-size:14px;font-weight:600;margin-bottom:14px;backdrop-filter:blur(4px)}
+.mist-drift{animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+@media(prefers-reduced-motion:reduce){.mist-drift{animation:none}.btn{transition:none}}
+/* grids and cards */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.g2{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{aspect-ratio:16/10}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft)}
+.card .price{font:650 22px Fraunces,serif;white-space:nowrap}
+.card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px}
+.trip-card{text-decoration:none;color:inherit;transition:transform .2s}
+.trip-card:hover{transform:translateY(-3px)}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Manrope,system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--moss);border-color:var(--moss);color:#fff}
+.stats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.stat b{display:block;font:650 clamp(30px,3.6vw,44px) Fraunces,serif;color:var(--lichen)}
+.stat span{color:#c4d4c5;font-size:15px}
+.steps{counter-reset:s;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));padding:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.steps li b{display:block;font:650 19px Fraunces,serif;margin-bottom:4px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--moss);color:#fff;font-weight:700;margin-bottom:10px}
+/* season calendar */
+.cal{overflow-x:auto}
+.cal table{border-collapse:collapse;width:100%;min-width:640px}
+.cal th,.cal td{padding:8px 4px;text-align:center;font-size:14px}
+.cal td:first-child,.cal th:first-child{text-align:left;padding-left:0;white-space:nowrap}
+.cal .on{display:block;height:22px;border-radius:6px;background:var(--moss)}
+.cal .mon{display:block;height:22px;border-radius:6px;background:repeating-linear-gradient(45deg,var(--moss),var(--moss) 4px,transparent 4px,transparent 8px);opacity:.7}
+.cal a{font-weight:600}
+/* trip page */
+.facts{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.facts div{background:var(--card);padding:14px 16px}.facts small{display:block;color:var(--soft);font-size:13px}.facts b{font-size:17px}
+.trip-layout{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,1fr) minmax(0,360px);align-items:start}
+@media(max-width:900px){.trip-layout{grid-template-columns:minmax(0,1fr)}}
+.book{position:sticky;top:88px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.book .big{font:650 34px Fraunces,serif}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px Manrope,sans-serif}
+textarea{min-height:110px}
+.sum{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:4px 0}.sum b{white-space:nowrap}
+.days{display:flex;flex-direction:column;gap:10px}
+.day{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.day button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:64px 1fr 24px;gap:12px;align-items:center;width:100%;padding:14px 16px;min-height:56px}
+.day button:focus-visible{outline:3px solid var(--lichen)}
+.day .dn{font:650 15px Fraunces,serif;color:var(--moss)}
+.day .dt{font-weight:700}.day .dr{display:block;font-size:13px;color:var(--soft);font-weight:500}
+.day .pl{font-size:22px;transition:transform .2s;text-align:center}
+.day[open] .pl{transform:rotate(45deg)}
+.day .dc{display:none;padding:0 16px 16px 92px}
+.day[open] .dc{display:block}
+@media(max-width:600px){.day .dc{padding-left:16px}.day button{grid-template-columns:52px 1fr 20px}}
+.skill{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;background:var(--pale);color:var(--moss);font-size:13px;font-weight:700}
+.lists{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.lists ul{margin:0;padding-left:20px}.lists li{margin:6px 0}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(0,170px) 1fr 64px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--moss)}
+.bar em{font-style:normal;text-align:right;white-space:nowrap;font-weight:700}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 56px}.bar .tr{grid-column:1/-1;order:3}}
+.dates{display:flex;flex-wrap:wrap;gap:8px}
+/* faq */
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.faq summary::after{content:"+";font-size:22px;color:var(--moss)}.faq details[open] summary::after{content:"−"}
+.faq summary::-webkit-details-marker{display:none}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:13px;color:var(--soft);font-weight:700}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+/* misc */
+.quote{font:500 clamp(22px,2.6vw,32px)/1.3 Fraunces,serif;max-width:30ch}
+.pill-list{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.pill-list li{padding:6px 12px;border-radius:999px;background:#ffffff14;font-size:14px}
+.note{font-size:13px;color:var(--soft)}
+.ok{display:none;margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--pale);border:1px solid var(--moss)}
+.ok.show{display:block}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:100;padding:16px}
+.modal.open{display:grid}
+.modal .box{background:var(--card);color:var(--ink);border-radius:20px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:24px}
+.x{float:right;background:none;border:0;font-size:28px;cursor:pointer;color:var(--ink);min-width:44px;min-height:44px}
+footer{background:#0a1a10;color:#cbd8cc}
+footer .cols{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+footer a{display:block;padding:5px 0;text-decoration:none;color:#cbd8cc}footer a:hover{color:#fff}
+footer h3{font-size:18px;color:#fff}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.result{display:none;margin-top:10px}.result.show{display:block}
+.view{display:none}.view.on{display:block}
+.crumbs{font-size:14px;margin-bottom:12px}.crumbs a{color:#dfe9db}
+/* ---------- v2: motion, polish, new pages ---------- */
+.dark{background:radial-gradient(900px 420px at 8% 0%,#1f4a2d 0%,transparent 65%),radial-gradient(700px 380px at 100% 100%,#183a25 0%,transparent 60%),var(--deep)}
+.eyebrow{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--moss);margin-bottom:10px}
+.dark .eyebrow{color:var(--lichen)}
+h1 em,h2 em{font-style:italic;color:var(--lichen)}
+.pale h2 em,.band:not(.dark) h2 em{color:var(--moss)}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--lichen),var(--clay));z-index:70;pointer-events:none}
+.nav{transition:box-shadow .3s}.nav.scrolled{box-shadow:0 8px 28px #0007}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+/* hero slideshow */
+.slides{position:absolute;inset:0;z-index:1;overflow:hidden}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease}
+.slides img.on{opacity:1;animation:kb 11s ease-out both}
+.slides::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b1a1066 0%,#0b1a1000 30%,#0b1a10e6 90%)}
+@keyframes kb{from{transform:scale(1.16) translate(1.5%,1%)}to{transform:scale(1.03)}}
+.slide-nav{position:absolute;right:max(5vw,16px);bottom:24px;z-index:3;display:flex;gap:4px;align-items:center}
+.slide-nav button{width:40px;height:28px;border:0;background:none;cursor:pointer;padding:0;position:relative}
+.slide-nav button::before,.slide-nav button::after{content:"";position:absolute;left:4px;right:4px;top:12px;height:4px;border-radius:2px;background:#ffffff4d}
+.slide-nav button::after{background:var(--lichen);transform:scaleX(0);transform-origin:0 50%}
+.slide-nav button.on::after{animation:fill 6s linear forwards}
+.slide-nav button:focus-visible{outline:3px solid var(--lichen)}
+@keyframes fill{to{transform:scaleX(1)}}
+.slide-cap{position:absolute;right:max(5vw,16px);bottom:56px;z-index:3;font-size:13px;color:#dfe9db;text-align:right;transition:opacity .5s}
+.rotline{font:500 clamp(19px,2vw,24px)/1.3 Fraunces,Georgia,serif;margin:0 0 14px;color:#fff}
+.rot{display:inline-block;color:var(--lichen);font-style:italic;transition:opacity .35s,transform .35s}
+.rot.out{opacity:0;transform:translateY(10px)}
+@media(max-width:700px){.slide-nav{top:12px;bottom:auto}.slide-cap{display:none}}
+/* marquee */
+.marquee{overflow:hidden;background:var(--lichen);color:var(--lichen-ink);padding:13px 0;white-space:nowrap}
+.marquee .track{display:inline-flex;animation:mq 40s linear infinite;font:600 17px Fraunces,Georgia,serif}
+.marquee span{padding:0 22px;display:inline-flex;align-items:center;gap:44px}
+.marquee span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--lichen-ink);opacity:.55}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* cards */
+.trip-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.trip-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px -20px #0a1a10a0}
+.card .art img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.trip-card:hover .art img{transform:scale(1.07)}
+.badge{position:absolute;left:12px;top:12px;z-index:2;padding:5px 11px;border-radius:999px;background:#0b1a10cc;color:#fff;font-size:12.5px;font-weight:700;backdrop-filter:blur(4px)}
+/* problem tiles */
+.vs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin:28px 0}
+.tile{border:1px solid #ffffff24;border-radius:20px;padding:24px;background:#ffffff09;transition:background .3s,transform .3s}
+.tile:hover{background:#ffffff12;transform:translateY(-3px)}
+.tile .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9fb8a3;font-weight:700}
+.tile .q{font:500 21px/1.3 Fraunces,Georgia,serif;color:#fff;margin:6px 0 16px}
+.tile .k.we{color:var(--lichen)}
+.tile p{color:#c9d8ca;margin:6px 0 0}
+/* kpis */
+.kpis{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.kpi b{display:block;font:650 clamp(32px,3.8vw,48px)/1.05 Fraunces,Georgia,serif;color:var(--moss);margin:4px 0 8px;white-space:nowrap}
+.kpi span{font-size:15px}.kpi small{display:block;margin-top:8px;font-size:12.5px;color:var(--soft)}
+.kpi small a{color:inherit}
+.dark .kpi{background:#ffffff0b;border-color:#ffffff22}.dark .kpi b{color:var(--lichen)}.dark .kpi small{color:#a9bfac}
+/* column range chart */
+.colchart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,3vw,40px);height:300px;align-items:end;border-bottom:1.5px solid var(--line);padding-top:10px}
+.colchart .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.colchart em{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+.colchart .bar2{width:100%;max-width:92px;display:flex;flex-direction:column-reverse;height:0;transition:height 1.2s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.colchart .lo{background:var(--moss);border-radius:0 0 4px 4px;flex:none}
+.colchart .hi{background:color-mix(in srgb,var(--moss) 35%,transparent);border-radius:10px 10px 0 0;flex:1;border:1.5px dashed var(--moss);border-bottom:0}
+.colchart .bar2.solo .lo{border-radius:10px 10px 4px 4px}
+.colx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,3vw,40px);text-align:center;font-size:14px;font-weight:700;padding-top:8px}
+.colx small{display:block;font-weight:500;color:var(--soft);font-size:12px}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--soft);margin-top:14px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:var(--moss)}
+.key i.h{background:color-mix(in srgb,var(--moss) 35%,transparent);border:1.5px dashed var(--moss)}
+/* horizontal bars */
+.hbars{display:flex;flex-direction:column;gap:14px}
+.hbar{display:grid;grid-template-columns:minmax(0,250px) 1fr 76px;gap:14px;align-items:center}
+.hbar b{display:block;font-size:15px}.hbar small{display:block;color:var(--soft);font-size:12.5px}
+.hbar .t{height:16px;border-radius:8px;background:var(--pale);overflow:hidden}
+.hbar .t i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--moss),#7fae74);border-radius:8px;transition:width 1.3s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.hbar em{font-style:normal;font-weight:700;text-align:right;white-space:nowrap}
+@media(max-width:560px){.hbar{grid-template-columns:minmax(0,1fr) 70px}.hbar .t{grid-column:1/-1;order:3}}
+/* funnel */
+.funnel{display:flex;flex-direction:column;align-items:center;gap:10px}
+.funnel div{border-radius:16px;padding:16px 20px;text-align:center;color:#fff;transition:transform .3s}
+.funnel div:hover{transform:scale(1.02)}
+.funnel b{display:block;font:650 clamp(22px,2.6vw,30px) Fraunces,Georgia,serif}
+.funnel span{font-size:14px;opacity:.9}
+.f1{width:100%;background:#2f5636}.f2{width:min(100%,72%);background:#4f7a55}.f3{width:min(100%,44%);background:var(--lichen);color:var(--lichen-ink)!important}
+@media(max-width:600px){.f2,.f3{width:100%}}
+/* positioning map */
+.posmap{position:relative;aspect-ratio:1/1;max-width:460px;width:100%;margin:0 auto;border-left:2px solid var(--line);border-bottom:2px solid var(--line);background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.posmap .pt{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:700;text-align:center;width:130px}
+.posmap .pt i{width:16px;height:16px;border-radius:50%;background:var(--soft)}
+.posmap .pt.us i{width:26px;height:26px;background:var(--lichen);box-shadow:0 0 0 8px color-mix(in srgb,var(--lichen) 30%,transparent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px color-mix(in srgb,var(--lichen) 10%,transparent)}}
+.posmap .ax{position:absolute;font-size:12px;color:var(--soft);font-weight:600}
+/* tabs */
+.tabs{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.tabs{grid-template-columns:minmax(0,1fr)}}
+.tablist{display:flex;flex-direction:column;gap:8px}
+@media(max-width:860px){.tablist{flex-direction:row;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}.tablist button{flex:0 0 78%;scroll-snap-align:start}}
+.tablist button{all:unset;box-sizing:border-box;cursor:pointer;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700;min-height:48px;transition:background .25s,color .25s}
+.tablist button small{display:block;font-weight:500;color:var(--soft);font-size:13px;margin-top:2px}
+.tablist button[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.tablist button[aria-selected=true] small{color:#b5c8b7}
+.tablist button:focus-visible{outline:3px solid var(--lichen);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px);animation:pin .45s ease}
+@keyframes pin{from{opacity:0;transform:translateY(10px)}}
+.panel .rule{font:500 clamp(20px,2.2vw,26px)/1.3 Fraunces,Georgia,serif;margin:4px 0 16px}
+.panel ul{margin:0;padding-left:20px}.panel li{margin:8px 0}
+.panel .proof{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--moss);text-decoration:none}
+/* ledger */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.ledger-head{font:650 clamp(24px,3vw,34px)/1.2 Fraunces,Georgia,serif;margin:14px 0 4px}
+.stackbar{display:flex;height:48px;border-radius:14px;overflow:hidden;margin:16px 0;background:var(--pale)}
+.stackbar i{display:block;height:100%;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.legend{display:grid;gap:8px 20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.legend div{display:flex;gap:10px;align-items:center;font-size:14px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.legend i{width:14px;height:14px;border-radius:4px;flex:none}.legend b{margin-left:auto;white-space:nowrap}
+/* misc v2 */
+.never{border:2px solid var(--clay);border-radius:20px;padding:22px 24px;background:color-mix(in srgb,var(--clay) 7%,var(--card))}
+.never ul{margin:0;padding-left:20px}.never li{margin:6px 0}
+.bigpair{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font:650 clamp(40px,6vw,72px)/1 Fraunces,Georgia,serif;color:var(--lichen)}
+.bigpair .arr{font-size:.5em;color:#b5c8b7}
+.src{columns:2 320px;column-gap:32px;padding-left:20px;font-size:14px}.src li{margin:0 0 8px;break-inside:avoid}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.slides img.on{animation:none}.marquee .track{animation:none}.slide-nav button.on::after{animation:none;transform:scaleX(1)}.posmap .pt.us i{animation:none}.trip-card,.card .art img,.tile{transition:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Canopy Trails home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d9c158"/><path d="M8 27c3-9 8-14 12-17 4 3 9 8 12 17-4-2-8-3-12-3s-8 1-12 3z" fill="#10291b"/><path d="M20 10v20" stroke="#d9c158" stroke-width="2"/><path d="M14 30h12" stroke="#10291b" stroke-width="3" stroke-linecap="round"/></svg>
+      Canopy Trails
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#expeditions">Expeditions</a>
+      <a href="#field-programs">Field Programs</a>
+      <a href="#code">Our Code</a>
+      <a href="#market">Market</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-a cta" href="#planner">Find my trip</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="art" data-k="hero"></div>
+    <div class="slides" id="slides"></div>
+    <div class="inner">
+      <span class="tag">Small-group nature trips across India</span>
+      <h1>Your eco-adventure,<br><em>fully planned.</em></h1>
+      <p class="rotline">This season, <span class="rot" id="rot">learn birds by their calls</span>.</p>
+      <p>Small groups led by naturalists, a local guide on every trip, and a skill you keep. Capped numbers, published costs, no greenwashing.</p>
+      <div class="row"><a class="btn btn-a" href="#expeditions">See the expeditions</a><a class="btn btn-o" href="#code">Why we're different</a></div>
+    </div>
+    <p class="slide-cap" id="slideCap" aria-live="off"></p>
+    <div class="slide-nav" id="slideNav" aria-label="Hero photos"></div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+  <div class="band dark">
+    <div class="wrap stats">
+      <div class="stat"><b data-count="4">4</b><span>regions, from Meghalaya's mist to the Western Ghats</span></div>
+      <div class="stat"><b data-count="12">12</b><span>travellers at most on an expedition, with fixed departures each season</span></div>
+      <div class="stat"><b data-count="40" data-suf="%+">40%+</b><span>of every trip's cost spent with businesses owned in the host area</span></div>
+      <div class="stat"><b data-count="2" data-suf="%">2%</b><span>of each booking goes to a local conservation partner</span></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>Four journeys, four kinds of wild</h2>
+      <p class="lede">Each trip is built around one landscape and one thing you will learn to do there. Pick by place, by season or by the skill you want.</p>
+      <div class="grid" id="homeTrips"></div>
+    </div>
+  </div>
+
+  <div class="band dark">
+    <div class="wrap">
+      <span class="eyebrow">The Canopy Code</span>
+      <h2>Ecotourism has a reputation problem.<br><em>We built our model around it.</em></h2>
+      <p class="lede">The criticism is fair: too many people in fragile places, green labels with nothing behind them, and money that never reaches the village. Here is what we do about each.</p>
+      <div class="vs">
+        <div class="tile"><span class="k">They say</span><p class="q">"Too many tourists ruin the places they visit."</p><span class="k we">We do</span><p>Hard caps: at most 12 per group and a fixed number of departures per site each season. Sold out means sold out.</p></div>
+        <div class="tile"><span class="k">They say</span><p class="q">"Eco is just a marketing label."</p><span class="k we">We do</span><p>No claim without a number. Every trip shows where each rupee goes, and we publish five measured figures every year.</p></div>
+        <div class="tile"><span class="k">They say</span><p class="q">"The money never reaches local people."</p><span class="k we">We do</span><p>At least 40% of trip costs go to homestays, guides and drivers from the host area, plus 2% to a conservation partner.</p></div>
+      </div>
+      <div class="row"><a class="btn btn-a" href="#code">Read the Canopy Code</a><a class="btn btn-o" href="#ledger">See where the money goes</a></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap g2">
+      <div>
+        <span class="eyebrow">Why now</span>
+        <h2>A ₹1.9 lakh crore market.<br><em>We need 550 travellers.</em></h2>
+        <p class="lede">India's ecotourism market is growing at close to 10% a year, and Indian travellers say sustainability now shapes when and where they go. Canopy Trails does not need mass tourism to work. It needs a few hundred people who want to learn.</p>
+        <a class="btn btn-a" href="#market">See the market</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span class="muted small">India ecotourism, 2025</span><b data-count="21.7" data-dec="1" data-pre="$" data-suf=" bn">$21.7 bn</b><span>growing at 9.7% a year to 2034</span></div>
+        <div class="kpi"><span class="muted small">Indian travellers, 2026</span><b data-count="96" data-suf="%">96%</b><span>say sustainable travel is important to them</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band pale">
+    <div class="wrap g2">
+      <div>
+        <h2>Built for how people want to travel next</h2>
+        <p class="lede">The BBC's forecast of seven travel trends for 2027 names two that sit at the heart of every Canopy Trails trip.</p>
+        <h3>Fantasy over reality</h3>
+        <p>Travellers are seeking places shaped by myth and folklore. In Meghalaya, the Khasi legends of sacred groves, serpents and waterfalls are not a show: they are the reason forests survive. Our Myths of the Mist trip follows them, story by story.</p>
+        <h3>The rise of the hobby holiday</h3>
+        <p>More travellers, especially Gen Z, want to come home with a new interest. So every trip has a skill outcome: birding by ear, reading tracks and signs, macro photography, or keeping a proper field journal.</p>
+      </div>
+      <div class="art" data-k="mist" style="aspect-ratio:4/3;border-radius:22px"></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>What a Canopy Trails trip feels like</h2>
+      <ol class="steps">
+        <li><b>A briefing before you pack</b>An online call two weeks out: kit list, fitness level, the skill you will learn, and the code of conduct.</li>
+        <li><b>A naturalist at your side</b>One trained naturalist for every 10 to 15 travellers, plus a guide from the local community.</li>
+        <li><b>Days with a purpose</b>Dawn walks, field sessions and evening talks, each tied to the day's skill.</li>
+        <li><b>A certificate you earn</b>A short skill check on the last day, a field certificate, and your species list uploaded to eBird or iNaturalist.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="band pale" id="planner-wrap">
+    <div class="wrap g2 quiz" id="planner">
+      <div>
+        <h2>Find your trip in two taps</h2>
+        <p class="lede">Tell us what draws you and when you can travel. We'll point you to the trip that fits.</p>
+        <p class="small muted">Or see every departure on the <a href="#expeditions">expeditions page</a>.</p>
+      </div>
+      <div class="card"><div class="body">
+        <b>What draws you most?</b>
+        <div class="opts" id="qInterest">
+          <button class="chip" data-v="culture" aria-pressed="false">Stories and culture</button>
+          <button class="chip" data-v="wildlife" aria-pressed="false">Big wildlife</button>
+          <button class="chip" data-v="birds" aria-pressed="false">Birds</button>
+          <button class="chip" data-v="night" aria-pressed="false">Night creatures</button>
+        </div>
+        <label for="qMonth">When can you travel?</label>
+        <select id="qMonth"></select>
+        <div class="result" id="qResult"></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>When each trip runs</h2>
+      <p class="muted">Solid bars are our main season. Striped bars are monsoon editions, for travellers who like rain, waterfalls and frog choruses.</p>
+      <div class="cal" id="cal"></div>
+    </div>
+  </div>
+
+  <div class="band dark">
+    <div class="wrap g2">
+      <p class="quote">A good trip into the wild should leave the forest exactly as it was, and leave you a little different.</p>
+      <div>
+        <p class="lede">We keep groups small, use homestays and local guides wherever we can, and publish what we measure: local spend, group size, plastic use and conservation contributions.</p>
+        <a class="btn btn-a" href="#code">Read our commitments</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPEDITIONS -->
+<section class="view" id="v-expeditions">
+  <div class="hero" style="min-height:52vh">
+    <div class="art" data-k="kumaon"></div>
+    <div class="inner"><span class="tag">Expeditions</span><h1>Small groups. Big landscapes.</h1><p>Fixed departures for travellers aged 18 to 35 and anyone who travels like them. Maximum 12 people, one naturalist, one skill.</p></div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div class="row" style="margin-bottom:10px"><b>Filter by skill:</b>
+        <div class="row" id="fSkill">
+          <button class="chip" data-v="all" aria-pressed="true">All</button>
+          <button class="chip" data-v="journal" aria-pressed="false">Field journaling</button>
+          <button class="chip" data-v="birding" aria-pressed="false">Birding</button>
+          <button class="chip" data-v="photo" aria-pressed="false">Photography</button>
+          <button class="chip" data-v="tracking" aria-pressed="false">Tracks and signs</button>
+          <button class="chip" data-v="herping" aria-pressed="false">Frogs and reptiles</button>
+        </div>
+      </div>
+      <div class="row" style="margin-bottom:24px"><label for="fMonth" style="margin:0">Travel month:</label><select id="fMonth" style="width:auto"></select></div>
+      <div class="grid" id="expGrid"></div>
+      <p class="note" id="expEmpty" style="display:none">No departure matches that choice. Try another month, or <a href="#contact">ask us for a private date</a>.</p>
+    </div>
+  </div>
+  <div class="band pale">
+    <div class="wrap g2">
+      <div><h2>Prices you can read</h2><p>Every trip page shows exactly where your money goes: stays, transport, naturalist, local guides and fees. Prices are per person, twin sharing, before 5% GST, and start from the trip's gateway city.</p></div>
+      <div><a class="btn btn-a" href="#policies">Booking and cancellation policy</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIP (shared template) -->
+<section class="view" id="v-trip"></section>
+
+<!-- FIELD PROGRAMS -->
+<section class="view" id="v-field-programs">
+  <div class="hero" style="min-height:60vh">
+    <div class="art" data-k="tiger"></div>
+    <div class="inner"><span class="tag">Field Programs for colleges and clubs</span><h1>Fieldwork that counts.</h1><p>Five days in Satpura Tiger Reserve, where students study the forest on foot and by boat as well as by jeep, run a real mini survey, and present their findings.</p><div class="row"><a class="btn btn-a" href="#tiger">See the Satpura itinerary</a><a class="btn btn-o" href="#enquire">Request a proposal</a></div></div>
+  </div>
+  <div class="band">
+    <div class="wrap g2">
+      <div>
+        <h2>Who it's for</h2>
+        <p class="lede">Departments of zoology, environmental science, geography and tourism, and campus nature or photography clubs. Groups of 20 to 30 students, with two faculty places free.</p>
+        
+        <h3>What students do</h3>
+        <ul>
+          <li>Design a simple survey and keep sighting logs on jeep safaris</li>
+          <li>Learn pugmarks, scat and other signs on a guided walking safari</li>
+          <li>Read camera-trap images with a naturalist</li>
+          <li>Hear from an Eco-Development Committee how safari fees reach villages</li>
+          <li>Analyse their data and present a mini survey on the last day</li>
+        </ul>
+      </div>
+      <div class="card"><div class="body">
+        <h3>Why Satpura</h3>
+        <p>Satpura is promoted by Incredible India as the country's only walking-safari tiger reserve, with jeep, boat and canoe safaris on the Denwa backwaters. Quieter than the famous parks, it lets students see how a forest works, not just what lives in it.</p>
+        <div class="facts" style="margin-top:6px">
+          <div><small>Duration</small><b>5 days</b></div>
+          <div><small>Gateway</small><b>Bhopal</b></div>
+          <div><small>Season</small><b>Oct–Mar</b></div>
+          <div><small>Price</small><b>₹24,000/student</b></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  <div class="band pale" id="enquire">
+    <div class="wrap g2">
+      <div>
+        <h2>Request a proposal</h2>
+        <p>Tell us your group size and preferred window. We'll send a costed proposal with dates, rooming and a safety plan your institution can approve.</p>
+        <div class="card"><div class="body">
+          <label for="fpSize">Number of students</label>
+          <input id="fpSize" type="number" min="20" max="60" value="25">
+          <div class="sum" style="margin-top:12px"><span>Package (₹24,000 × students)</span><b id="fpBase"></b></div>
+          <div class="sum"><span>GST at 5%</span><b id="fpGst"></b></div>
+          <div class="sum"><span>Faculty places free</span><b id="fpFac"></b></div>
+          <div class="sum" style="border-top:1px solid var(--line);margin-top:6px;padding-top:10px"><span>Estimated total</span><b id="fpTotal"></b></div>
+          <p class="note" style="margin-top:8px">Travel to Bhopal is not included. One naturalist per 15 students.</p>
+        </div></div>
+      </div>
+      <form class="card" id="fpForm"><div class="body">
+        <label for="fpInst">Institution and department</label><input id="fpInst" required>
+        <label for="fpName">Your name and role</label><input id="fpName" required>
+        <label for="fpEmail">Email</label><input id="fpEmail" type="email" required>
+        <label for="fpWin">Preferred window</label>
+        <select id="fpWin"><option>December–January (winter break)</option><option>February–March</option><option>October–November</option></select>
+        <div style="margin-top:16px"><button class="btn btn-a" type="submit">Send enquiry</button></div>
+        <div class="ok" id="fpOk" role="status"></div>
+      </div></form>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="view" id="v-how-we-work">
+  <div class="band dark">
+    <div class="wrap"><span class="tag">How we work</span><h1>"Fully planned" is a promise. Here is how we keep it.</h1><p class="lede">From the moment you enquire to two weeks after you're home, every trip follows the same ten steps, the same safety standards and the same partner checks.</p></div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2>The life of a trip</h2>
+      <ol class="steps" id="lifecycle"></ol>
+    </div>
+  </div>
+  <div class="band pale">
+    <div class="wrap g2">
+      <div>
+        <h2>Safety on every trip</h2>
+        <ul>
+          <li>One naturalist per 10 to 15 travellers. Walking safaris and night walks only with the park or partner guide present.</li>
+          <li>Naturalists hold a wilderness first-aid certificate and carry a stocked kit.</li>
+          <li>An emergency sheet for every departure: nearest hospital, police, park office and insurer's helpline. In Agumbe, it names the nearest hospital stocking snake antivenom.</li>
+          <li>Where signal is weak, such as the Nongriat valley, the naturalist carries a second network and checks in at fixed times.</li>
+          <li>Travel insurance included for every traveller. Any incident is logged the same day and reviewed within 48 hours.</li>
+        </ul>
+      </div>
+      <div class="card"><div class="body">
+        <h3>How we choose partners</h3>
+        <p class="muted small">Every homestay, transporter and guide team is scored from 1 to 5 on five tests. We sign only partners averaging 3.5 or more.</p>
+        <ol style="margin:0;padding-left:20px">
+          <li><b>Safety:</b> licences, vehicle fitness, first aid, emergency contacts</li>
+          <li><b>Local ownership:</b> owned or run by people from the area</li>
+          <li><b>Environmental practice:</b> waste, plastic and water use</li>
+          <li><b>Service quality:</b> cleanliness, food, reviews</li>
+          <li><b>Fair terms:</b> a season-long rate and fair cancellation terms</li>
+        </ol>
+      </div></div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2>Risks we plan for</h2>
+      <p class="muted">A short version of the risk register we review every season.</p>
+      <table class="tbl stack" id="risks">
+        <thead><tr><th>Risk</th><th>Where</th><th>How we prevent it</th><th>What we do if it happens</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CANOPY CODE -->
+<section class="view" id="v-code">
+  <div class="hero" style="min-height:64vh">
+    <div class="art" data-k="village"></div>
+    <div class="inner"><span class="tag">The Canopy Code</span><h1>Ecotourism only works when it stays small.<br><em>So we stay small.</em></h1><p>Ecotourism is rightly criticised for crowds in fragile places, green labels with nothing behind them, and profits that leave the village. These are our rules for each problem, and how you can check them.</p><div class="row"><a class="btn btn-a" href="#critique">Our answers</a><a class="btn btn-o" href="#ledger">Where the money goes</a></div></div>
+  </div>
+
+  <div class="band" id="critique">
+    <div class="wrap">
+      <span class="eyebrow">Six criticisms, six rules</span>
+      <h2>The criticism is fair. <em>Here is our answer.</em></h2>
+      <p class="lede">Pick a criticism to see the rule we follow and how it is checked.</p>
+      <div class="tabs" style="margin-top:24px">
+        <div class="tablist" role="tablist" id="critTabs" aria-label="Criticisms of ecotourism"></div>
+        <div id="critPanel"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band pale" id="caps">
+    <div class="wrap">
+      <span class="eyebrow">Carrying capacity</span>
+      <h2>Hard caps, <em>not targets</em></h2>
+      <p class="lede">Every trip has a ceiling per group and per season. When a season sells out, we do not add departures; we offer the next season or a quieter site.</p>
+      <table class="tbl stack" style="margin-top:20px">
+        <thead><tr><th>Trip</th><th>Largest group</th><th>Departures a season</th><th>Season ceiling</th><th>Year 1 plan</th></tr></thead>
+        <tbody id="capRows"></tbody>
+      </table>
+      <p class="note" style="margin-top:12px">Ceilings are Canopy Trails' own planning limits. In tiger reserves we also follow the NTCA guideline that at most 20% of a reserve's core habitat may be used for regulated, low-impact tourism, within site-specific carrying capacity.</p>
+    </div>
+  </div>
+
+  <div class="band" id="ledger">
+    <div class="wrap">
+      <span class="eyebrow">Impact ledger</span>
+      <h2>Where each <em>₹1,000</em> goes</h2>
+      <p class="lede">Pick a trip. The split comes from our costing sheet for a full group, before 5% GST.</p>
+      <div class="seg" id="ledTabs" role="group" aria-label="Choose a trip"></div>
+      <p class="ledger-head" id="ledHead"></p>
+      <p class="muted small" id="ledSub" style="margin:0"></p>
+      <div class="stackbar" id="ledBar" aria-hidden="true"></div>
+      <div class="legend" id="ledLegend"></div>
+      <p class="note" style="margin-top:14px">Planning figures from our costings, not audited accounts. "Host area" counts homestays and food, local guides, and park and safari fees.</p>
+    </div>
+  </div>
+
+  <div class="band dark">
+    <div class="wrap g2">
+      <div>
+        <span class="eyebrow">The model we follow</span>
+        <h2>Mangalajodi: <em>poachers to protectors</em></h2>
+        <p class="lede">On the edge of Chilika lake in Odisha, Mangalajodi was known as a village of bird hunters. Community-run ecotourism turned the hunters into paid bird guides, and the birds came back.</p>
+        <p>The Mangalajodi Ecotourism Trust later won the UNWTO's Innovation in Tourism Enterprise award. It shows what ecotourism looks like when local people own it. That is the standard we hold our partners to: local ownership, guides paid to protect, and visitor numbers the wetland can take.</p>
+      </div>
+      <div>
+        <div class="bigpair"><span data-count="5000">5,000</span><span class="arr">to</span><span>2 lakh+</span></div>
+        <p class="muted" style="margin-top:10px">migratory birds a year: about 5,000 in 2002, over 2 lakh now, by local estimates (101Reporters)</p>
+        <div class="kpis" style="margin-top:20px">
+          <div class="kpi"><b data-count="80" data-suf="%">80%</b><span>of the community once hunted birds</span><small>RoundGlass Sustain</small></div>
+          <div class="kpi"><b data-count="200" data-suf="+">200+</b><span>bird species in the wetland, September to March</span><small>RoundGlass Sustain</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <span class="eyebrow">Measured, not claimed</span>
+      <h2>Five numbers we publish every year</h2>
+      <div class="grid" id="commit" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))"></div>
+    </div>
+  </div>
+
+<div class="band pale">
+    <div class="wrap g2">
+      <div>
+        <h2>Our code in the field</h2>
+        <ul>
+          <li>Nothing leaves a forest: not a leaf, a stone or a feather. In Mawphlang this is Khasi law; on our trips it is the rule everywhere.</li>
+          <li>No playback calls to lure birds, no baiting, no handling of snakes or frogs.</li>
+          <li>Torches with red filters on night walks; no flash at close range.</li>
+          <li>Steel bottles in every kit; refill points arranged with partners.</li>
+          <li>Local guides and homestays first, wherever they exist.</li>
+        </ul>
+      </div>
+      <div class="card"><div class="body">
+        <h3>Where conservation money goes</h3>
+        <table class="tbl stack"><thead><tr><th>Region</th><th>Partner</th></tr></thead><tbody>
+          <tr><td>Meghalaya</td><td>The village communities that maintain the living root bridges</td></tr>
+          <tr><td>Satpura</td><td>An Eco-Development Committee in the buffer zone</td></tr>
+          <tr><td>Kumaon</td><td>Local birding guides and community bird counts</td></tr>
+          <tr><td>Agumbe</td><td>Kalinga Centre for Rainforest Ecology</td></tr>
+        </tbody></table>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap g2" style="align-items:start">
+      <div class="never">
+        <h3>What we will never claim</h3>
+        <ul>
+          <li>That a trip is "carbon neutral" or has "zero impact". Every trip has an impact; our job is to keep it small and pay for it.</li>
+          <li>That you will see a tiger, or any animal. We design trips to be worth it without one.</li>
+          <li>That a partner is "eco" because they say so. Partners are scored before we sign them.</li>
+          <li>Any green figure we cannot show you.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Getting checked from outside</h3>
+        <ol class="steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:12px">
+          <li><b>Year 1: Ministry of Tourism approval</b>Approved tour operators sign a pledge on Safe &amp; Honourable Tourism and Sustainable Tourism.</li>
+          <li><b>Year 1: first public impact report</b>The five numbers above, for every departure.</li>
+          <li><b>Year 2: Travel for LiFE certification</b>The government's certification for tour operators, based on the Sustainable Tourism Criteria of India.</li>
+          <li><b>Year 2: Canopy Naturalist Fellowship</b>A first group of local young people trained and paid as naturalists, so guiding jobs stay in the host area.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="view" id="v-market">
+  <div class="band dark" style="padding-top:clamp(56px,8vw,110px)">
+    <div class="wrap">
+      <span class="tag">Market</span>
+      <h1>Ecotourism in India is growing fast.<br><em>We only need a sliver of it.</em></h1>
+      <p class="lede">The numbers behind Canopy Trails: how big the market is, where the demand shows up, what travellers say they want, and where we fit.</p>
+      <div class="kpis" style="margin-top:30px">
+        <div class="kpi"><span>India ecotourism market, 2025</span><b data-count="21.7" data-dec="1" data-pre="$" data-suf=" bn">$21.7 bn</b><small>IMARC Group. FMI's lower estimate: $15.5 bn</small></div>
+        <div class="kpi"><span>Forecast growth, 2026 to 2034</span><b data-count="9.7" data-dec="1" data-suf="%">9.7%</b><small>a year, to $51.2 bn by 2034 (IMARC)</small></div>
+        <div class="kpi"><span>Domestic tourist visits, 2024</span><b data-count="2948" data-suf=" mn">2,948 mn</b><small>up 17.5% on 2023 (IBEF, from Ministry of Tourism data)</small></div>
+        <div class="kpi"><span>Indian travellers, 2026</span><b data-count="96" data-suf="%">96%</b><small>say sustainable travel is important or very important (Booking.com)</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap g2" style="align-items:start">
+      <div>
+        <span class="eyebrow">Market size</span>
+        <h2>From $9 billion to <em>$40–50 billion</em></h2>
+        <p class="lede">Research firms disagree on the exact size, so we show both estimates as a range. Either way, the market is expected to more than double in ten years.</p>
+        <p>Future Market Insights tracks growth of about 11% a year from 2020 to 2024. IMARC Group puts 2025 higher and forecasts 9.7% a year to 2034.</p>
+      </div>
+      <div>
+        <div class="colchart grow" id="sizeChart" role="img" aria-label="India ecotourism market: USD 9.2 billion in 2020, 14.0 billion in 2024, 15.5 to 21.7 billion in 2025, and 41.5 to 51.2 billion forecast for 2034 to 2035"></div>
+        <div class="colx" id="sizeX"></div>
+        <div class="key"><span><i></i>Lower estimate or single source</span><span><i class="h"></i>Range up to the higher estimate</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band pale">
+    <div class="wrap">
+      <span class="eyebrow">The neighbouring market</span>
+      <h2>Adventure travel is growing <em>even faster</em></h2>
+      <p class="lede">Our trips sit where ecotourism meets soft adventure: walks, safaris and night trails rather than extreme sport. That segment leads India's adventure market, and North India, our home market, is its biggest region.</p>
+      <div class="kpis" style="margin-top:22px">
+        <div class="kpi"><span>India adventure tourism, 2025</span><b data-count="19.71" data-dec="2" data-pre="$" data-suf=" bn">$19.71 bn</b><small>IMARC Group</small></div>
+        <div class="kpi"><span>Forecast growth, 2026 to 2034</span><b data-count="17.43" data-dec="2" data-suf="%">17.43%</b><small>a year, to $88.46 bn</small></div>
+        <div class="kpi"><span>Soft adventure's share</span><b data-count="68.4" data-dec="1" data-suf="%">68.4%</b><small>of the adventure market, 2025</small></div>
+        <div class="kpi"><span>North India's share</span><b data-count="38.7" data-dec="1" data-suf="%">38.7%</b><small>the largest region, 2025</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap g2" style="align-items:start">
+      <div>
+        <span class="eyebrow">Demand at the gate</span>
+        <h2>The famous parks are <em>already full</em></h2>
+        <p class="lede">Visitor numbers at India's best-known reserves show how strong demand is. They also show the problem: crowds concentrate in a few core zones.</p>
+        <p>That is why Canopy Trails sends small groups to buffer zones, quieter reserves such as Satpura, and shoulder-season dates. The demand is there; we spread it out.</p>
+      </div>
+      <div class="hbars grow" id="parkBars"></div>
+    </div>
+  </div>
+
+  <div class="band dark">
+    <div class="wrap">
+      <span class="eyebrow">What travellers say</span>
+      <h2>Indian travellers want <em>less crowded, more responsible</em> trips</h2>
+      <div class="kpis" style="margin-top:24px">
+        <div class="kpi"><b data-count="96" data-suf="%">96%</b><span>say sustainable travel is important or very important to them</span><small>Booking.com Travel &amp; Sustainability Report 2026</small></div>
+        <div class="kpi"><b>2 in 5</b><span>plan to travel outside peak season; 55% of them to reduce pressure on destinations</span><small>Booking.com, 2026</small></div>
+        <div class="kpi"><b data-count="73" data-suf="%">73%</b><span>prioritise sustainable options when booking, against 42% globally</span><small>Booking.com, 2025</small></div>
+      </div>
+      <p class="lede" style="margin-top:24px">Small groups, off-peak departures and published costs are what these travellers say they are looking for. That is the Canopy Trails product.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap g2" style="align-items:start">
+      <div>
+        <span class="eyebrow">Where we fit</span>
+        <h2>Under 0.001% of the market <em>is a working business</em></h2>
+        <p class="lede">Ecotourism works only at small scale. Our numbers are built for small scale.</p>
+        <div class="funnel" style="margin-top:20px">
+          <div class="f1"><b>≈ ₹1.9 lakh crore</b><span>India ecotourism market, 2025 ($21.7 bn at ₹88 per dollar)</span></div>
+          <div class="f2"><b>≈ ₹98,000 crore</b><span>India wildlife tourism, 2023 ($11.2 bn, Grand View Research via Skift)</span></div>
+          <div class="f3"><b>₹1.47 crore</b><span>Canopy Trails, Year 1: 550 travellers</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>Year 1 plan</h3>
+        <table class="tbl stack">
+          <thead><tr><th>Trip</th><th>Travellers</th><th>Revenue</th><th>Gross profit</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Trip">Myths of the Mist</td><td data-l="Travellers">100</td><td data-l="Revenue">₹35.5 lakh</td><td data-l="Gross profit">₹10.6 lakh</td></tr>
+            <tr><td data-l="Trip">Birds of Kumaon</td><td data-l="Travellers">120</td><td data-l="Revenue">₹28.2 lakh</td><td data-l="Gross profit">₹8.7 lakh</td></tr>
+            <tr><td data-l="Trip">Rainforest Nights</td><td data-l="Travellers">80</td><td data-l="Revenue">₹23.1 lakh</td><td data-l="Gross profit">₹7.0 lakh</td></tr>
+            <tr><td data-l="Trip">Tiger Country Field School</td><td data-l="Travellers">250</td><td data-l="Revenue">₹60.0 lakh</td><td data-l="Gross profit">₹13.2 lakh</td></tr>
+            <tr><td data-l="Trip"><b>Total</b></td><td data-l="Travellers"><b>550</b></td><td data-l="Revenue"><b>₹146.8 lakh</b></td><td data-l="Gross profit"><b>₹39.5 lakh</b></td></tr>
+          </tbody>
+        </table>
+        <p class="small" style="margin-top:12px">After the 2% conservation contribution and about ₹26 lakh of fixed costs, Year 1 leaves an operating profit of about <b>₹10.6 lakh</b>. Volumes are our planning assumptions.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band pale">
+    <div class="wrap g2">
+      <div>
+        <span class="eyebrow">Positioning</span>
+        <h2>Between the lodge <em>and the jeep seat</em></h2>
+        <p class="lede">Most wildlife trips in India are either expensive lodge stays or a safari seat booked online. Neither teaches much. Canopy Trails is mid-priced, and learning is the product.</p>
+        <p class="small muted">Our own view of the market, not survey data.</p>
+      </div>
+      <div class="posmap" role="img" aria-label="Positioning map: price against depth of learning. Luxury lodges are high price, low learning. Online safari seats are low price, low learning. Specialist foreign-led tours are high price, high learning. Canopy Trails is mid price, high learning.">
+        <div class="pt" style="left:22%;top:18%"><i></i>Luxury wildlife lodges</div>
+        <div class="pt" style="left:20%;top:80%"><i></i>Online safari seat</div>
+        <div class="pt" style="left:80%;top:16%"><i></i>Specialist foreign-led tours</div>
+        <div class="pt us" style="left:76%;top:52%"><i></i>Canopy Trails</div>
+        <span class="ax" style="left:50%;bottom:-28px;transform:translateX(-50%)">Depth of learning →</span>
+        <span class="ax" style="left:-36px;top:50%;transform:rotate(-90deg) translateX(-50%);transform-origin:0 0">Price →</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>Sources</h2>
+      <ol class="src">
+        <li><a href="https://www.imarcgroup.com/india-ecotourism-market" target="_blank" rel="noopener">IMARC Group: India ecotourism market</a></li>
+        <li><a href="https://www.futuremarketinsights.com/reports/india-ecotourism-market" target="_blank" rel="noopener">Future Market Insights: India ecotourism market, 2025–2035</a></li>
+        <li><a href="https://www.imarcgroup.com/report/en/india-adventure-tourism-market" target="_blank" rel="noopener">IMARC Group: India adventure tourism market</a></li>
+        <li><a href="https://www.ibef.org/download/1780578353_ae6fd9d093c1f4664fdc.pdf" target="_blank" rel="noopener">IBEF: Tourism and hospitality report (domestic tourist visits, 2024)</a></li>
+        <li><a href="https://skift.com/2024/12/10/how-wildlife-tourism-can-help-turn-india-into-a-force-for-conservation-india-report/" target="_blank" rel="noopener">Skift (2024): India wildlife tourism market, citing Grand View Research</a></li>
+        <li><a href="https://www.newkerala.com/news/o/kaziranga-national-park-tiger-reserve-becomes-indias-3rd-visited-535" target="_blank" rel="noopener">NewKerala/ANI (2025): Kaziranga visitor record</a></li>
+        <li><a href="https://telanganatoday.com/tadoba-tiger-reserve-records-rise-in-online-safari-bookings" target="_blank" rel="noopener">Telangana Today (2026): Tadoba online safari bookings</a></li>
+        <li><a href="https://www.kanha-national-park.com/blog/?p=1291" target="_blank" rel="noopener">Kanha National Park blog (2025): visitor numbers</a></li>
+        <li><a href="https://newskarnataka.com/mysuru/tiger-reserve-safaris-earn-rs-24-crore-despite-shutdown-loss/04042026/" target="_blank" rel="noopener">News Karnataka (2026): Bandipur and Nagarahole safaris</a></li>
+        <li><a href="https://www.freepressjournal.in/uttar-pradesh/uttar-pradeshs-dudhwa-pilibhit-tiger-reserves-record-over-133-lakh-tourists-in-2025-26-season" target="_blank" rel="noopener">Free Press Journal (2026): Dudhwa and Pilibhit visitors</a></li>
+        <li><a href="https://curlytales.com/india/trending/indians-want-sustainable-travel-avoid-crowded-destinations-reveals-report/" target="_blank" rel="noopener">Curly Tales (2026): Booking.com Travel &amp; Sustainability Report 2026, India</a></li>
+        <li><a href="https://www.businesstoday.in/latest/trends/story/96-of-indian-travellers-want-more-sustainable-travel-and-theyre-starting-to-act-on-it-heres-how-530029-2026-05-06" target="_blank" rel="noopener">Business Today (2026): off-peak travel findings</a></li>
+        <li><a href="https://www.businesstoday.in/lifestyle/travel/story/world-tourism-day-sustainable-travel-surges-among-73-of-indian-tourists-495742-2025-09-25" target="_blank" rel="noopener">Business Today (2025): 73% of Indian travellers prioritise sustainable options</a></li>
+        <li><a href="https://www.deccanherald.com/science/critical-feline-homes-2217873" target="_blank" rel="noopener">Deccan Herald: NTCA 20% core-area tourism guideline</a></li>
+        <li><a href="https://101reporters.com/article/environment/Once_infamous_for_poaching_this_Odisha_village_is_leading_example_of_bird_conservation_today" target="_blank" rel="noopener">101Reporters: Mangalajodi bird numbers</a></li>
+        <li><a href="https://roundglasssustain.com/conservation/mangalajodi" target="_blank" rel="noopener">RoundGlass Sustain: From poachers to protectors in Mangalajodi</a></li>
+        <li><a href="https://icsf.net/?p=22289" target="_blank" rel="noopener">ICSF: Mangalajodi Ecotourism Trust UNWTO award</a></li>
+        <li><a href="https://sustainable.tourism.gov.in/About-TFL.html" target="_blank" rel="noopener">Ministry of Tourism: Travel for LiFE certification</a></li>
+        <li><a href="https://business-standard.com/amp/article/news-cm/comprehensive-sustainable-tourism-criteria-for-india-stci-117041000920_1.html" target="_blank" rel="noopener">Business Standard: Sustainable Tourism Criteria for India and the operator pledge</a></li>
+      </ol>
+      <p class="note">Rupee figures use ₹88 per US dollar. Year 1 figures are Canopy Trails planning numbers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+  <div class="band dark">
+    <div class="wrap g2">
+      <div><span class="tag">About us</span><h1>We started with a question: why do most nature trips teach nothing?</h1></div>
+      <div><p class="lede">Most wildlife holidays in India are either expensive lodge stays or a jeep seat booked online. Neither leaves you knowing much more about the forest. Canopy Trails sits in between: mid-priced, small-group trips where learning is the product.</p></div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap g2">
+      <div class="art" data-k="kumaon-bird" style="aspect-ratio:4/3;border-radius:22px"></div>
+      <div>
+        <h2>Why "Canopy"</h2>
+        <p>A forest canopy is the layer where most life happens and where most visitors never look. Our trips are about looking up, looking closer and listening: to birds in Kumaon, to frogs in Agumbe, to stories in Meghalaya.</p>
+        <h2>Who we are</h2>
+        <p>Canopy Trails is a domestic, special-interest tour operator. We design and run every trip ourselves and work with local partners for stays, transport and guiding. We do not own lodges or vehicles, so our money goes to the places we visit.</p>
+      </div>
+    </div>
+  </div>
+  <div class="band pale">
+    <div class="wrap">
+      <h2>The team</h2>
+      <p class="muted">Four roles run the company; freelance naturalists and community guides lead in the field. Team names to be added.</p>
+      <div class="grid" id="team"></div>
+    </div>
+  </div>
+</section>
+
+<!-- POLICIES -->
+<section class="view" id="v-policies">
+  <div class="band dark"><div class="wrap"><span class="tag">Policies</span><h1>Booking, payment and cancellation</h1><p class="lede">Plain rules, written so you can read them in two minutes.</p></div></div>
+  <div class="band"><div class="wrap">
+    <table class="tbl stack"><thead><tr><th>Topic</th><th>Rule</th></tr></thead><tbody>
+      <tr><td>Deposit</td><td>30% of the trip price to confirm your seat</td></tr>
+      <tr><td>Balance</td><td>Due 30 days before departure</td></tr>
+      <tr><td>Prices</td><td>Per person, twin sharing, before 5% GST; travel to the gateway city not included</td></tr>
+      <tr><td>You cancel more than 30 days before</td><td>Deposit kept as credit for any future trip</td></tr>
+      <tr><td>You cancel 15 to 30 days before</td><td>50% of the trip price is charged</td></tr>
+      <tr><td>You cancel under 15 days before</td><td>No refund, but you may transfer your seat to a friend</td></tr>
+      <tr><td>We cancel</td><td>If a departure has fewer than 6 travellers (20 for field programs) or a park closes, you get a full refund or a free move to another date</td></tr>
+      <tr><td>Fitness and paperwork</td><td>A signed waiver and medical declaration at booking; trip pages state the fitness level needed</td></tr>
+    </tbody></table>
+  </div></div>
+</section>
+
+<!-- FAQ -->
+<section class="view" id="v-faq">
+  <div class="band dark"><div class="wrap"><span class="tag">FAQ</span><h1>Questions travellers ask us</h1></div></div>
+  <div class="band"><div class="wrap">
+    <label for="faqQ">Search the answers</label>
+    <input id="faqQ" type="search" placeholder="Try fitness, solo, GST, monsoon">
+    <div class="faq" id="faqList" style="margin-top:18px"></div>
+    <p class="note" id="faqNone" style="display:none">No answer matches that. <a href="#contact">Ask us directly</a>.</p>
+  </div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="v-contact">
+  <div class="band dark"><div class="wrap"><span class="tag">Contact</span><h1>Plan a trip with a naturalist</h1><p class="lede">We reply within four working hours with an itinerary, price and dates.</p></div></div>
+  <div class="band"><div class="wrap g2" style="align-items:start">
+    <form class="card" id="cForm"><div class="body">
+      <label for="cName">Name</label><input id="cName" required>
+      <label for="cEmail">Email</label><input id="cEmail" type="email" required>
+      <label for="cTrip">Trip you're interested in</label><select id="cTrip"></select>
+      <label for="cMsg">Message</label><textarea id="cMsg" placeholder="Dates, group size, questions"></textarea>
+      <div style="margin-top:16px"><button class="btn btn-a" type="submit">Send message</button></div>
+      <div class="ok" id="cOk" role="status"></div>
+    </div></form>
+    <div>
+      <h3>Other ways to reach us</h3>
+      <p>WhatsApp and email details will be added by the team before launch.</p>
+      <h3>Gateway cities</h3>
+      <ul><li>Guwahati, for Meghalaya</li><li>Bhopal, for Satpura</li><li>Delhi, for Kumaon</li><li>Mangaluru, for Agumbe</li></ul>
+      <a class="btn btn-o" href="#faq">Read the FAQ first</a>
+    </div>
+  </div></div>
+</section>
+
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="#home" style="color:#fff;padding:0">Canopy Trails</a><p class="small" style="margin-top:10px">Your eco-adventure, fully planned. Naturalist-led small-group trips across four Indian regions.</p></div>
+      <div><h3>Trips</h3><a href="#mist">Myths of the Mist</a><a href="#tiger">Tiger Country Field School</a><a href="#kumaon">Birds of Kumaon</a><a href="#agumbe">Rainforest Nights</a></div>
+      <div><h3>Company</h3><a href="#about">About</a><a href="#how-we-work">How we work</a><a href="#code">The Canopy Code</a><a href="#market">Market</a><a href="#field-programs">Field Programs</a></div>
+      <div><h3>Help</h3><a href="#faq">FAQ</a><a href="#policies">Policies</a><a href="#contact">Contact</a><a href="#planner">Find my trip</a></div>
+    </div>
+    <p class="note" style="margin-top:28px;color:#8fa592">A student project for the Tour Design and Tour Operations Management course, IIM Sirmaur. Departure dates are samples; bookings and payments on this site are demonstrations only.</p>
+    <p class="note" style="color:#8fa592">Photos via Unsplash: Simanta Saha (Meghalaya hills), Abhishek Tirkey (Nongriat root bridge), Srivenkata Subramanian (Kanha tiger), Rishabh Nimje (Uttarakhand peaks), Mosharraf Hossain (Sattal laughingthrush), Harsh Tank (Malabar gliding frog), manjeet singh (Uttarakhand village).</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <button class="x" id="mClose" aria-label="Close">×</button>
+    <h3 id="mTitle">Reserve your seat</h3>
+    <form id="mForm">
+      <p class="muted small" id="mSum"></p>
+      <label for="mName">Full name</label><input id="mName" required>
+      <label for="mEmail">Email</label><input id="mEmail" type="email" required>
+      <label for="mPhone">Phone</label><input id="mPhone" inputmode="tel" required>
+      <label><input type="checkbox" id="mAgree" required style="width:auto;min-height:0;margin-right:8px">I have read the booking and cancellation policy</label>
+      <div style="margin-top:16px" class="row"><button class="btn btn-a" type="submit">Pay 30% deposit</button><a class="btn btn-o" href="#policies" id="mPol">Read policy</a></div>
+    </form>
+    <div class="ok" id="mOk" role="status"></div>
+  </div>
+</div>
+
+<script>
+{
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const TRIPS=[
+{id:'mist',art:'mist',name:'Myths of the Mist',region:'Meghalaya',line:'Expedition',days:6,nights:5,gateway:'Guwahati',group:'8–12',price:35500,fitness:'Moderate: one long day of about 3,500 steps',skills:['journal'],skillText:'Keep a field journal of 30 species and explain how a living root bridge is grown',interest:'culture',months:[0,1,2,3,9,10,11],monsoon:[],
+ tagline:'Six days through Khasi legends and the forests they protect.',
+ intro:'Each day pairs one Khasi legend with the ecology behind it. You walk the Mawphlang Sacred Forest, protected for over 800 years by one rule: nothing leaves. You descend about 3,500 steps to the double-decker living root bridge at Nongriat and sleep in the village below. By the end you can explain how roots become bridges, and why stories keep forests standing.',
+ itin:[['Guwahati → Shillong','Arrival and the first stories','Drive up to Shillong. In the evening a Khasi storyteller introduces the legends the trip will visit, including U Thlen and Ka Likai.','How to keep a field journal'],
+  ['Shillong → Mawphlang → Sohra','The sacred forest','A guided walk in Mawphlang Sacred Forest, among moss, epiphytes and standing monoliths, and the clan story of its founding. Drive on to Sohra.','Forest layers, mosses and epiphytes'],
+  ['Sohra → Tyrna → Nongriat','Down to the root bridges','A trek of about 3,500 steps down to the double-decker root bridge. Night in a Nongriat homestay, with a short evening walk for frogs and insects.','How rubber-fig roots are trained into bridges'],
+  ['Nongriat → Sohra','Waterfalls and caves','Morning at Rainbow Falls, then the climb out. Afternoon at Nohkalikai Falls, where the Ka Likai legend is set, and Mawsmai Cave.','Cave and limestone ecology'],
+  ['Sohra → Mawlynnong → Shnongpdeng','A village that runs itself','The Riwai root bridge and community-run Mawlynnong, then an evening by the clear Umngot river.','Community-led conservation'],
+  ['Shnongpdeng → Guwahati','Journals and certificates','Morning birding by the river, a journal review, field certificates and the drive to Guwahati.','Your 30-species journal']],
+ inc:['AC tempo traveller throughout','5 nights in homestays and guesthouses, twin share, all meals','Canopy naturalist, local Khasi guides and a storyteller','All entry and guide fees','Field kit: journal, cloth bag, steel bottle','Travel insurance and field certificate'],
+ exc:['Travel to and from Guwahati','Personal expenses and tips','Camera fees at sites'],
+ cost:{'Stays and meals':12500,'Transport':4800,'Naturalist':4250,'Local guides and storyteller':830,'Entry fees and boating':600,'Insurance and field kit':700,'Contingency':1184},
+ dates:['12 Dec 2026','16 Jan 2027','13 Feb 2027','13 Mar 2027','10 Apr 2027']},
+{id:'tiger',art:'tiger',name:'Tiger Country Field School',region:'Satpura, Madhya Pradesh',line:'Field Program',days:5,nights:4,gateway:'Bhopal',group:'20–30 students',price:24000,fitness:'Easy to moderate: walks of up to 3 hours',skills:['tracking','birding'],skillText:'Run a mini wildlife survey and present the findings',interest:'wildlife',months:[0,1,2,9,10,11],monsoon:[],
+ tagline:'Five days learning a tiger forest on foot, by boat and by jeep.',
+ intro:'Satpura offers jeep, boat and walking safaris, so students study the forest on foot, not only from a vehicle. Teams keep sighting logs, learn tracks and signs, read camera-trap images and hear how safari fees are shared with villages, then present a mini survey on the last day.',
+ itin:[['Bhopal → Madhai','Into tiger country','Drive to Madhai, about 166 km. Evening briefing on Central Indian dry deciduous forest; field kits and survey teams assigned.','Survey design and data sheets'],
+  ['Madhai','Jeep safari and a village visit','Morning jeep safari in the core zone with a sighting log. Afternoon in a buffer village with an Eco-Development Committee.','Transect logging and conservation economics'],
+  ['Madhai','On foot and on the water','Boat across the Denwa to a guided walking safari. Afternoon boat safari for birds and crocodiles. Evening camera-trap workshop.','Pugmarks, scat and other signs'],
+  ['Madhai','Data day','A second jeep safari on a new route. Teams analyse data and present a mini survey; interaction with forest staff, subject to permission.','Data analysis and presentation'],
+  ['Madhai → Bhopal','Dawn birds and departure','Birding walk in the buffer, certificates, drive to Bhopal.','Bird identification basics']],
+ inc:['Bus throughout','4 nights in a budget eco-camp, triple share, all meals','Two naturalists (one per 15 students)','2 jeep safaris, 1 walking safari, 1 boat safari with park guides','Eco-Development Committee talk','Field kit, insurance, certificates','Two faculty places free'],
+ exc:['Travel to and from Bhopal','Personal expenses and tips','Camera fees'],
+ cost:{'Stays and meals':8800,'Naturalists':2704,'Jeep, walking and boat safaris':2700,'Transport':1800,'Faculty places':913,'Insurance, kit and guest talk':900,'Contingency':891},
+ dates:['On request: December–January','On request: February–March','On request: October–November']},
+{id:'kumaon',art:'kumaon',card:'kumaon-bird',name:'Birds of Kumaon',region:'Sattal–Pangot, Uttarakhand',line:'Expedition',days:4,nights:3,gateway:'Delhi',group:'8–10',price:23500,fitness:'Easy: forest walks on roads and trails',skills:['birding','photo'],skillText:'Identify 40 Himalayan birds, log your first eBird checklist and take ethical bird photographs',interest:'birds',months:[0,1,2,3,4,5,9,10,11],monsoon:[],
+ tagline:'A long weekend that turns you into a birder.',
+ intro:'The Naina Devi reserve around Pangot has more than 580 recorded bird species, and Sattal is a seven-hour drive from Delhi. In four days you learn binoculars, field marks and calls, photograph birds without disturbing them, and leave with your first eBird checklist.',
+ itin:[['Delhi → Sattal','Lakes and feeders','6 am start, Sattal by afternoon. Evening at a bird feeder that draws more than 30 Himalayan species.','Using binoculars; field marks'],
+  ['Sattal','Dawn walk and photography','Dawn walk around the lakes and Chaafi village for Crested Kingfisher and Brown Dipper. Afternoon photography workshop.','Bird photography and its ethics'],
+  ['Sattal → Pangot','Kilbury Road to Vinayak Point','Bird the mixed flocks along Kilbury Road, then Vinayak Point at dusk, known for Cheer and Kalij Pheasants.','Calls and songs'],
+  ['Pangot → Delhi','Woodpecker Point and your checklist','Dawn at Woodpecker Point, an eBird checklist session, certificates and the drive home.','Logging data on eBird']],
+ inc:['AC tempo traveller from Delhi and back','3 nights in birding lodges, twin share, all meals','Canopy naturalist and a local bird guide','Reserve entry and loaner binoculars','Checklist card, journal, insurance, certificate'],
+ exc:['Personal expenses and tips','Camera fees'],
+ cost:{'Stays and meals':8000,'Transport from Delhi':3000,'Naturalist':2800,'Local bird guide':600,'Entry, kit, binoculars, insurance':1100,'Contingency':775},
+ dates:['25 Dec 2026','22 Jan 2027','26 Feb 2027','26 Mar 2027','30 Apr 2027','28 May 2027']},
+{id:'agumbe',art:'agumbe',name:'Rainforest Nights',region:'Agumbe, Western Ghats',line:'Expedition',days:5,nights:4,gateway:'Mangaluru',group:'8–10',price:28900,fitness:'Moderate: night walks on uneven, wet trails',skills:['herping','photo'],skillText:'Identify 15 frogs and reptiles by photo and call, and practise ethical macro photography',interest:'night',months:[0,1,2,3,4,9,10,11],monsoon:[5,6,7,8],
+ tagline:'Three night walks in India\'s king cobra country.',
+ intro:'Agumbe is known as India\'s king cobra capital, and at night its forest fills with frog and cricket calls. With partner naturalists you walk three nights, record calls, learn to photograph small creatures without harming them, and spend your days on bird walks and waterfall trails.',
+ itin:[['Mangaluru → Agumbe','Up the ghats','Drive into the Western Ghats. Evening briefing on rainforest safety and ethics; first night walk.','Finding frogs by call'],
+  ['Agumbe','Birds by day, calls by night','Dawn bird walk for Malabar Trogon and hornbills; a stream walk. Evening king cobra conservation film and talk; second night walk.','Recording and matching frog calls'],
+  ['Agumbe','Hills and macro','Trek to Kundadri hill and a waterfall viewpoint. Afternoon macro photography workshop.','Macro photography and its ethics'],
+  ['Agumbe','Macaques and the last night','Morning nature walk for lion-tailed macaques. Photo-ID session on the week\'s finds; third night walk.','Reptile and amphibian identification'],
+  ['Agumbe → Mangaluru','Sunrise and certificates','Sunrise birding, a 15-species ID test, certificates and the drive to Mangaluru.','Your 15-species ID test']],
+ inc:['AC tempo traveller from Mangaluru','4 nights in rainforest tents or homestays, twin share, all meals','Canopy naturalist','7 guided activities: 3 night walks, 3 day walks, 1 film talk','Permits','Field kit with red-filter torch, insurance, certificate'],
+ exc:['Travel to and from Mangaluru','Personal expenses and tips','Camera fees'],
+ cost:{'Stays and meals':10000,'Naturalist':3500,'Guided walks and talks':2450,'Transport':2250,'Permits, insurance, kit':1000,'Contingency':960},
+ dates:['18 Dec 2026','8 Jan 2027','19 Feb 2027','19 Mar 2027','16 Apr 2027','16 Jul 2027 (monsoon edition)']}
+];
+
+/* ---------- scenes ---------- */
+function rnd(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+function ridge(y,amp,seed,step=40){const r=rnd(seed);const p1=r()*6,p2=r()*6,p3=r()*6;let d=`M0,700 L0,${y}`;for(let x=0;x<=1200;x+=step){const v=y-amp*(0.55*Math.sin(x/170+p1)+0.3*Math.sin(x/73+p2)+0.15*Math.sin(x/29+p3));d+=` L${x},${v.toFixed(1)}`}return d+' L1200,700 Z'}
+function ridgeY(x,y,amp,seed){const r=rnd(seed);const p1=r()*6,p2=r()*6,p3=r()*6;return y-amp*(0.55*Math.sin(x/170+p1)+0.3*Math.sin(x/73+p2)+0.15*Math.sin(x/29+p3))}
+function pines(y,amp,seed,n,h,col){let s='';const r=rnd(seed+7);for(let i=0;i<n;i++){const x=r()*1200,b=ridgeY(x,y,amp,seed)+4,hh=h*(0.6+r()*0.7);s+=`<path d="M${x},${b-hh} L${x-hh*0.28},${b} L${x+hh*0.28},${b} Z" fill="${col}"/>`}return s}
+function blobs(y,amp,seed,n,rad,col){let s='';const r=rnd(seed+3);for(let i=0;i<n;i++){const x=r()*1200,b=ridgeY(x,y,amp,seed),rr=rad*(0.6+r()*0.8);s+=`<circle cx="${x.toFixed(0)}" cy="${(b-rr*0.4).toFixed(0)}" r="${rr.toFixed(0)}" fill="${col}"/>`}return s}
+function sal(seed,n,col){let s='';const r=rnd(seed);for(let i=0;i<n;i++){const x=40+r()*1120,base=600+r()*30,h=180+r()*140,w=6+r()*5;s+=`<rect x="${x}" y="${base-h}" width="${w}" height="${h}" fill="${col}"/><ellipse cx="${x+w/2}" cy="${base-h}" rx="${46+r()*30}" ry="${30+r()*16}" fill="${col}"/><ellipse cx="${x+w/2-26}" cy="${base-h+26}" rx="${30+r()*14}" ry="${18+r()*8}" fill="${col}"/><ellipse cx="${x+w/2+28}" cy="${base-h+20}" rx="${28+r()*14}" ry="${17+r()*8}" fill="${col}"/>`}return s}
+function scene(k){
+ const head=`<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" role="img"`;
+ if(k==='mist'||k==='hero'){
+  const rays=k==='hero'?`<g opacity=".22">${[0,1,2,3,4].map(i=>`<path d="M${760+i*40},0 L${560+i*110},700 L${610+i*110},700 L${790+i*40},0Z" fill="#fff8d8"/>`).join('')}</g>`:'';
+  return `${head} aria-label="Misty Khasi hills with a living root bridge over a stream"><defs><linearGradient id="sk${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0d2"/><stop offset=".6" stop-color="#eef3e6"/><stop offset="1" stop-color="#dfe8d6"/></linearGradient><filter id="bl${k}"><feGaussianBlur stdDeviation="18"/></filter></defs>
+  <rect width="1200" height="700" fill="url(#sk${k})"/><circle cx="820" cy="170" r="70" fill="#fff9e3" opacity=".8"/>${rays}
+  <path d="${ridge(300,60,11)}" fill="#a9c2ac"/><g class="mist-drift" filter="url(#bl${k})"><rect x="-100" y="300" width="1400" height="60" fill="#fff" opacity=".7"/></g>
+  <path d="${ridge(370,70,23)}" fill="#7fa182"/>${blobs(370,70,23,40,22,'#7fa182')}
+  <g class="mist-drift" filter="url(#bl${k})"><rect x="-100" y="400" width="1400" height="70" fill="#fff" opacity=".6"/></g>
+  <path d="${ridge(450,60,37)}" fill="#4f7a55"/>${blobs(450,60,37,46,30,'#4f7a55')}
+  <path d="${ridge(530,40,51)}" fill="#2f5636"/>${blobs(530,40,51,36,40,'#2f5636')}
+  <path d="M0,640 Q300,600 600,630 T1200,620 L1200,700 L0,700Z" fill="#3c6f72"/><path d="M0,650 Q300,615 600,642 T1200,632" stroke="#bfe0dc" stroke-width="3" fill="none" opacity=".6"/>
+  <g fill="none" stroke="#3a2a1a" stroke-linecap="round"><path d="M230,620 C380,470 680,470 840,615" stroke-width="16"/><path d="M240,612 C400,500 660,500 830,608" stroke-width="7" stroke="#5a4128"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${300+i*65},${560-Math.abs(3.5-i)*-6} q10,40 -6,70" stroke-width="3" stroke="#4a3520"/>`).join('')}<path d="M210,640 C230,560 250,500 238,440" stroke-width="22"/><path d="M860,640 C840,560 830,500 850,430" stroke-width="22"/></g>
+  <circle cx="238" cy="420" r="70" fill="#24452a"/><circle cx="850" cy="410" r="80" fill="#24452a"/>
+  <g fill="#1d3b22">${[60,120,980,1060,1130].map((x,i)=>`<path d="M${x},700 q-30,-90 -70,-120 q50,30 70,90 q10,-70 -10,-140 q30,60 22,140 q30,-60 70,-80 q-40,40 -52,110Z"/>`).join('')}</g></svg>`}
+ if(k==='tiger'){
+  return `${head} aria-label="Dawn over Satpura's plateaus, sal forest and the Denwa backwaters"><defs><linearGradient id="skt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c98b"/><stop offset=".55" stop-color="#f7e2b8"/><stop offset="1" stop-color="#e9d3a2"/></linearGradient></defs>
+  <rect width="1200" height="700" fill="url(#skt)"/><circle cx="380" cy="250" r="64" fill="#fff1cf"/>
+  <path d="M0,330 L120,300 L300,300 L360,320 L520,315 L600,290 L820,292 L900,320 L1200,310 L1200,700 L0,700Z" fill="#c99d72"/>
+  <path d="${ridge(400,30,5)}" fill="#a07a52"/>${blobs(400,30,5,60,22,'#8a6a45')}
+  <path d="M0,520 Q400,490 700,515 T1200,505 L1200,580 L0,580Z" fill="#7aa3a3"/><path d="M80,535 L380,530 M520,528 L900,522" stroke="#e8f2ee" stroke-width="3" opacity=".6"/>
+  ${sal(17,9,'#3d4a2b')}
+  <path d="M0,600 Q300,580 600,600 T1200,590 L1200,700 L0,700Z" fill="#6d5a2e"/>
+  <g fill="#3a2c14" opacity=".75">${[0,1,2,3,4,5].map(i=>{const x=420+i*90,y=650-i*8;return `<ellipse cx="${x}" cy="${y}" rx="15" ry="12"/><circle cx="${x-13}" cy="${y-17}" r="5"/><circle cx="${x-4}" cy="${y-21}" r="5"/><circle cx="${x+6}" cy="${y-21}" r="5"/><circle cx="${x+14}" cy="${y-16}" r="5"/>`}).join('')}</g>
+  <g stroke="#4d3d1d" stroke-width="3">${Array.from({length:40},(_,i)=>`<path d="M${i*31},700 l${(i%5)-2},-${20+(i*7)%25}"/>`).join('')}</g></svg>`}
+ if(k==='kumaon'){
+  return `${head} aria-label="Snow peaks above Kumaon's oak and deodar ridges, with birds in flight"><defs><linearGradient id="skk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc3e0"/><stop offset=".7" stop-color="#e3eef4"/><stop offset="1" stop-color="#eef3ee"/></linearGradient></defs>
+  <rect width="1200" height="700" fill="url(#skk)"/>
+  <path d="M0,330 L140,250 L220,290 L330,170 L420,260 L520,200 L610,120 L720,230 L800,190 L900,260 L1020,180 L1200,280 L1200,700 L0,700Z" fill="#f7fbfd"/>
+  <path d="M330,170 L360,215 L300,215Z M610,120 L650,175 L575,180Z M1020,180 L1050,220 L990,222Z" fill="#c8dbe8"/>
+  <path d="M0,360 L140,300 L220,330 L330,250 L420,320 L520,270 L610,230 L720,300 L800,270 L900,320 L1020,260 L1200,330 L1200,700 L0,700Z" fill="#b9cad6"/>
+  <path d="${ridge(420,50,8)}" fill="#7c9a8b"/>${pines(420,50,8,90,40,'#6b8a7a')}
+  <path d="${ridge(500,50,19)}" fill="#4a6e57"/>${pines(500,50,19,80,62,'#3f604a')}
+  <path d="${ridge(590,40,29)}" fill="#2a4a33"/>${pines(590,40,29,60,90,'#21402a')}
+  <g fill="none" stroke="#24372c" stroke-width="3" stroke-linecap="round">${[[250,140],[290,165],[330,130],[700,90],[740,110],[960,150]].map(([x,y])=>`<path d="M${x-14},${y} q7,-8 14,0 q7,-8 14,0"/>`).join('')}</g>
+  <path d="M760,700 C820,640 930,610 1200,600" stroke="#2c1f12" stroke-width="16" fill="none"/>
+  <g transform="translate(905,588)"><ellipse cx="0" cy="0" rx="26" ry="16" fill="#1b2a20"/><circle cx="22" cy="-12" r="11" fill="#1b2a20"/><path d="M31,-12 l12,3 l-12,2z" fill="#d9c158"/><path d="M-22,4 l-26,16 l6,-14z" fill="#1b2a20"/><ellipse cx="2" cy="2" rx="14" ry="8" fill="#c9663f"/></g></svg>`}
+ if(k==='agumbe'){
+  return `${head} aria-label="Night rainforest in Agumbe with fireflies and a tree frog on a leaf"><defs><radialGradient id="ska" cx=".7" cy=".2" r=".9"><stop offset="0" stop-color="#2f5a57"/><stop offset=".5" stop-color="#12302c"/><stop offset="1" stop-color="#081815"/></radialGradient><filter id="gla"><feGaussianBlur stdDeviation="3"/></filter></defs>
+  <rect width="1200" height="700" fill="url(#ska)"/><circle cx="850" cy="130" r="46" fill="#e9f2d8" opacity=".9"/><circle cx="850" cy="130" r="90" fill="#e9f2d8" opacity=".08"/>
+  <path d="${ridge(330,60,4)}" fill="#163a32"/>${blobs(330,60,4,60,40,'#163a32')}
+  <path d="${ridge(430,60,14)}" fill="#0f2c25"/>${blobs(430,60,14,60,52,'#0f2c25')}
+  <path d="${ridge(540,50,24)}" fill="#0a221c"/>${blobs(540,50,24,40,60,'#0a221c')}
+  <g fill="#d9f27a" filter="url(#gla)">${Array.from({length:34},(_,i)=>{const r=rnd(i+3);return `<circle cx="${(r()*1200).toFixed(0)}" cy="${(260+r()*330).toFixed(0)}" r="${(2+r()*2.5).toFixed(1)}" opacity="${(0.4+r()*0.6).toFixed(2)}"/>`}).join('')}</g>
+  <path d="M640,720 C700,560 900,470 1210,500 C1000,560 860,640 820,720Z" fill="#1f5a3a"/><path d="M660,710 C760,600 920,530 1180,510" stroke="#2f7a50" stroke-width="4" fill="none"/>
+  <path d="M-10,720 C40,560 160,470 380,470 C240,540 160,630 150,720Z" fill="#174a30"/>
+  <g transform="translate(930,560) rotate(-12)"><ellipse cx="0" cy="0" rx="40" ry="24" fill="#5aa64a"/><ellipse cx="34" cy="-14" rx="20" ry="15" fill="#5aa64a"/><circle cx="40" cy="-26" r="8" fill="#5aa64a"/><circle cx="41" cy="-27" r="5" fill="#c9663f"/><circle cx="42" cy="-27" r="2.2" fill="#111"/><path d="M-30,10 q-30,10 -38,26 q16,-6 26,-4z M18,16 q8,18 0,30 q12,-6 14,-24z" fill="#4a9440"/></g></svg>`}
+ return '';
+}
+const ALT={hero:'Clouds rolling over forested hills in Meghalaya',mist:'The double-decker living root bridge at Nongriat, Meghalaya',tiger:'A Bengal tiger walking through forest in Kanha, Madhya Pradesh',kumaon:'Snow peak above oak and conifer ridges in Uttarakhand','kumaon-bird':'A white-crested laughingthrush at Sattal, Uttarakhand',agumbe:'A Malabar gliding frog in the Western Ghats',village:'Terraced fields and forest on a Uttarakhand hillside'};
+const BASE={'kumaon-bird':'kumaon',village:'kumaon'};
+function paintArt(root=document){root.querySelectorAll('.art[data-k]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const k=el.dataset.k;const keep=[...el.querySelectorAll('.badge')].map(b=>b.outerHTML).join('');el.innerHTML=scene(BASE[k]||k)+`<img src="${k}.jpg" alt="${esc(ALT[k]||'')}" loading="lazy">`+keep;const im=el.querySelector('img');im.addEventListener('error',()=>im.remove())})}
+
+/* ---------- cards ---------- */
+const CAPS={mist:{group:12,dep:10,ceil:120,plan:100},kumaon:{group:10,dep:12,ceil:120,plan:120},agumbe:{group:10,dep:8,ceil:80,plan:80},tiger:{group:30,dep:10,ceil:300,plan:250}};
+const capTxt=t=>t.id==='tiger'?'Groups of 15 · 10 a season':`Max ${CAPS[t.id].group} · ${CAPS[t.id].dep} departures a season`;
+const card=t=>`<a class="card trip-card" href="#${t.id}"><div class="art" data-k="${t.card||t.art}"><span class="badge">${capTxt(t)}</span></div><div class="body"><span class="muted small">${esc(t.region)} · ${esc(t.line)}</span><h3>${esc(t.name)}</h3><p class="small" style="margin:0">${esc(t.tagline)}</p><div class="meta"><span>${t.days} days</span><span>From ${esc(t.gateway)}</span><span>Group ${esc(t.group)}</span></div><div class="foot"><span class="price">${inr(t.price)}</span><span class="btn btn-o" style="min-height:40px">View trip</span></div></div></a>`;
+document.getElementById('homeTrips').innerHTML=TRIPS.map(card).join('');
+
+/* calendar */
+document.getElementById('cal').innerHTML=`<table><thead><tr><th>Trip</th>${MONTHS.map(m=>`<th>${m}</th>`).join('')}</tr></thead><tbody>${TRIPS.map(t=>`<tr><td><a href="#${t.id}">${esc(t.name)}</a></td>${MONTHS.map((m,i)=>`<td>${t.months.includes(i)?'<span class="on" title="Main season"></span>':t.monsoon.includes(i)?'<span class="mon" title="Monsoon edition"></span>':''}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+/* month selects */
+const monthOpts=(withAny)=>(withAny?'<option value="any">Any month</option>':'')+MONTHS.map((m,i)=>`<option value="${i}">${['January','February','March','April','May','June','July','August','September','October','November','December'][i]}</option>`).join('');
+const qMonth=document.getElementById('qMonth');qMonth.innerHTML=monthOpts(true);
+const fMonth=document.getElementById('fMonth');fMonth.innerHTML=monthOpts(true);
+
+/* planner */
+let qI=null;
+function planner(){const out=document.getElementById('qResult');if(!qI){out.classList.remove('show');return}const m=qMonth.value;let t=TRIPS.find(x=>x.interest===qI);let note='';
+ if(m!=='any'){const mi=+m;const runs=x=>x.months.includes(mi)||x.monsoon.includes(mi);if(!runs(t)){const alt=TRIPS.find(x=>runs(x)&&x.id!=='tiger');note=`<p class="small muted">${esc(t.name)} doesn't run in that month${alt?`, so we suggest the closest fit instead`:''}.</p>`;if(alt)t=alt}}
+ out.innerHTML=`${note}<p style="margin:0 0 6px"><b>Your trip: ${esc(t.name)}</b> · ${esc(t.region)}</p><p class="small">${esc(t.skillText)}.</p><a class="btn btn-a" href="#${t.id}">See this trip</a>`;out.classList.add('show')}
+document.getElementById('qInterest').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qI=b.dataset.v;document.querySelectorAll('#qInterest .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));planner()});
+qMonth.addEventListener('change',planner);
+
+/* expeditions filter */
+let fS='all';
+function renderExp(){const m=fMonth.value;const list=TRIPS.filter(t=>t.line==='Expedition'&&(fS==='all'||t.skills.includes(fS))&&(m==='any'||t.months.includes(+m)||t.monsoon.includes(+m)));document.getElementById('expGrid').innerHTML=list.map(card).join('');document.getElementById('expEmpty').style.display=list.length?'none':'block';paintArt(document.getElementById('expGrid'))}
+document.getElementById('fSkill').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fS=b.dataset.v;document.querySelectorAll('#fSkill .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderExp()});
+fMonth.addEventListener('change',renderExp);
+renderExp();
+
+/* trip page */
+let current=null;
+function tripPage(t){const total=Object.values(t.cost).reduce((a,b)=>a+b,0);const margin=t.price-total;const rows=[...Object.entries(t.cost),['Canopy Trails (team, marketing, 2% conservation)',margin]];const max=Math.max(...rows.map(r=>r[1]));
+ const others=TRIPS.filter(x=>x.id!==t.id).slice(0,3);
+ return `<div class="hero" style="min-height:66vh"><div class="art" data-k="${t.art}"></div><div class="inner"><div class="crumbs"><a href="#home">Home</a> / <a href="${t.line==='Expedition'?'#expeditions':'#field-programs'}">${t.line==='Expedition'?'Expeditions':'Field Programs'}</a></div><span class="tag">${esc(t.region)} · ${t.days} days</span><h1>${esc(t.name)}</h1><p>${esc(t.tagline)}</p><div class="row"><a class="btn btn-a" href="#book-panel">Check dates and price</a><a class="btn btn-o" href="#itinerary">Day by day</a></div></div></div>
+ <div class="band"><div class="wrap trip-layout"><div>
+  <div class="facts"><div><small>Duration</small><b>${t.days}D / ${t.nights}N</b></div><div><small>Gateway</small><b>${esc(t.gateway)}</b></div><div><small>Group size</small><b>${esc(t.group)}</b></div><div><small>Fitness</small><b>${esc(t.fitness.split(':')[0])}</b></div><div><small>Season cap</small><b>${CAPS[t.id].ceil} ${t.line==='Expedition'?'travellers':'students'}</b></div></div>
+  <h2 style="margin-top:32px">The journey</h2><p class="lede">${esc(t.intro)}</p>
+  <div class="card" style="margin:20px 0"><div class="body"><b>The skill you leave with</b><p style="margin:0">${esc(t.skillText)}.</p><p class="small muted" style="margin:0">Fitness: ${esc(t.fitness)}.</p></div></div>
+  <h2 id="itinerary">Day by day</h2><div class="row" style="margin-bottom:12px"><button class="chip" id="openAll">Open all days</button></div>
+  <div class="days">${t.itin.map((d,i)=>`<div class="day"${i===0?' open':''}><button aria-expanded="${i===0}"><span class="dn">Day ${i+1}</span><span><span class="dt">${esc(d[1])}</span><span class="dr">${esc(d[0])}</span></span><span class="pl">+</span></button><div class="dc"><p>${esc(d[2])}</p><span class="skill">Skill: ${esc(d[3])}</span></div></div>`).join('')}</div>
+  <div class="lists" style="margin-top:32px"><div><h3>Included</h3><ul>${t.inc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Not included</h3><ul>${t.exc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+  <h2 style="margin-top:32px">Where your money goes</h2><p class="muted">Per traveller, from our costing sheet for a full group. Prices are before 5% GST.</p>
+  <div class="bars">${rows.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span class="tr"><i style="width:${(v/max*100).toFixed(1)}%"></i></span><em>${inr(v)}</em></div>`).join('')}</div>
+ </div>
+ <aside class="book" id="book-panel"><span class="muted small">Per person, twin sharing</span><div class="big">${inr(t.price)}</div><span class="note">Before 5% GST</span>
+  <label for="bDate">Departure</label><select id="bDate">${t.dates.map(d=>`<option>${esc(d)}</option>`).join('')}</select>
+  <label for="bPax">${t.line==='Expedition'?'Travellers':'Students'}</label><input id="bPax" type="number" min="1" max="${t.line==='Expedition'?12:60}" value="${t.line==='Expedition'?2:25}">
+  <div style="margin-top:14px"><div class="sum"><span>Trip price</span><b id="bBase"></b></div><div class="sum"><span>GST 5%</span><b id="bGst"></b></div><div class="sum"><span>Total</span><b id="bTot"></b></div><div class="sum"><span>Deposit today (30%)</span><b id="bDep"></b></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn btn-a" id="bBook">${t.line==='Expedition'?'Reserve seats':'Request proposal'}</button><a class="btn btn-o" href="#contact">Ask a question</a></div>
+  <p class="note" style="margin-top:10px">Sample dates. Full refund if we cancel. <a href="#policies">Policies</a></p>
+ </aside></div></div>
+ <div class="band pale"><div class="wrap"><h2>You might also like</h2><div class="grid">${others.map(card).join('')}</div></div></div>`}
+
+function bindTrip(t){const pax=document.getElementById('bPax');const upd=()=>{let n=Math.max(1,+pax.value||1);const base=t.price*n,g=base*0.05;document.getElementById('bBase').textContent=inr(base);document.getElementById('bGst').textContent=inr(g);document.getElementById('bTot').textContent=inr(base+g);document.getElementById('bDep').textContent=inr((base+g)*0.3)};pax.addEventListener('input',upd);upd();
+ document.querySelectorAll('#v-trip .day button').forEach(b=>b.addEventListener('click',()=>{const d=b.parentElement;const o=d.hasAttribute('open');o?d.removeAttribute('open'):d.setAttribute('open','');b.setAttribute('aria-expanded',!o)}));
+ document.getElementById('openAll').addEventListener('click',()=>document.querySelectorAll('#v-trip .day').forEach(d=>{d.setAttribute('open','');d.querySelector('button').setAttribute('aria-expanded','true')}));
+ document.querySelectorAll('#v-trip a[href="#book-panel"],#v-trip a[href="#itinerary"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView({behavior:'smooth'})}));
+ document.getElementById('bBook').addEventListener('click',()=>{if(t.line!=='Expedition'){location.hash='field-programs';setTimeout(()=>document.getElementById('enquire').scrollIntoView(),60);return}const n=Math.max(1,+pax.value||1);const tot=t.price*n*1.05;document.getElementById('mSum').textContent=`${t.name} · ${document.getElementById('bDate').value} · ${n} traveller${n>1?'s':''} · total ${inr(tot)} incl. GST · deposit ${inr(tot*0.3)}`;openModal()})}
+
+/* modal */
+const modal=document.getElementById('modal');
+function openModal(){document.getElementById('mForm').style.display='';document.getElementById('mOk').classList.remove('show');modal.classList.add('open');document.getElementById('mName').focus()}
+function closeModal(){modal.classList.remove('open')}
+document.getElementById('mClose').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.getElementById('mPol').addEventListener('click',closeModal);
+document.getElementById('mForm').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('mOk');ok.textContent=`Thank you, ${document.getElementById('mName').value.trim()}. This is a demonstration site, so no payment was taken and no seat was booked. On the live site you would now pay the deposit and receive your waiver and pre-trip pack by email.`;e.target.style.display='none';ok.classList.add('show')});
+
+/* field program calc and forms */
+const fp=document.getElementById('fpSize');function fpUpd(){const n=Math.max(20,+fp.value||20);const b=24000*n;document.getElementById('fpBase').textContent=inr(b);document.getElementById('fpGst').textContent=inr(b*.05);document.getElementById('fpFac').textContent='2';document.getElementById('fpTotal').textContent=inr(b*1.05)}fp.addEventListener('input',fpUpd);fpUpd();
+function demoForm(id,okId,msg){document.getElementById(id).addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById(okId);ok.textContent=msg();ok.classList.add('show');e.target.querySelector('button[type=submit]').disabled=true})}
+demoForm('fpForm','fpOk',()=>`Thanks. On the live site, our field programs lead would reply within four working hours with a costed proposal for ${Math.max(20,+fp.value||20)} students. This demonstration site does not send messages.`);
+demoForm('cForm','cOk',()=>`Thanks, ${document.getElementById('cName').value.trim()}. On the live site a naturalist would reply within four working hours. This demonstration site does not send messages.`);
+document.getElementById('cTrip').innerHTML=TRIPS.map(t=>`<option>${esc(t.name)}</option>`).join('')+'<option>Not sure yet</option>';
+
+/* lifecycle, risks, commitments, team, faq */
+const LIFE=[['Enquiry','Website or WhatsApp. We reply within 4 working hours with itinerary, price and dates.'],['Booking','30% deposit online; you sign the waiver and medical declaration.'],['Supplier confirmation','Rooms and vehicles confirmed; park permits booked as soon as booking opens.'],['Go or no-go, 30 days out','The trip runs once the minimum group is met. Balance due.'],['Pre-trip briefing, 14 days out','Online call and a PDF pack: kit, fitness, the skill and the code of conduct.'],['Final checks, 3 days out','Rooming list, driver details, weather check, emergency contacts shared.'],['On the trip','The naturalist runs each day and checks in with operations every evening.'],['Last day','Skill check, field certificates and the feedback form.'],['A week later','Partners paid; your photos and species list sent; a review request.'],['Two weeks later','We review feedback, incidents and costs, and improve the itinerary.']];
+document.getElementById('lifecycle').innerHTML=LIFE.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
+const RISKS=[['Slip or fall on steep steps','Nongriat trek','Fitness stated at booking, trekking poles, slow pace, no trek in heavy rain','First aid; local porters carry an injured traveller out; transfer to Sohra or Shillong'],['Close wildlife encounter on foot','Satpura walking safari','Park guide leads; the group stays together; rules briefed','Follow the guide; withdraw calmly'],['Snakebite','Agumbe night walks','No handling; boots and long trousers; stay on trails','Immobilise the limb, no tourniquet; drive to the antivenom hospital on the emergency sheet'],['Sudden park closure','Any reserve','Watch park notices; keep alternative zones ready','Switch zone or reserve; refund the safari share'],['Heavy rain or landslide','Meghalaya, Agumbe','Season windows; weather checks 3 days out and daily','Indoor backup day: caves, museums, craft sessions'],['Cold and snow','Pangot in January','Thermal layers on the kit list','Keep to lower trails around Sattal']];
+document.querySelector('#risks tbody').innerHTML=RISKS.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+const COMMIT=[['40%+','of every trip\'s cost paid to businesses owned in the host area','Supplier invoices tagged local or not'],['12','travellers at most on an expedition; field programs split into groups of 15','Rooming lists'],['2%','of every booking to the region\'s conservation partner','Annual transfer statement'],['0','single-use plastic bottles: steel bottles in every kit','Naturalist end-of-trip checklist'],['100%','of trip species lists shared to eBird or iNaturalist','Checklist links in each trip report']];
+document.getElementById('commit').innerHTML=COMMIT.map(([n,a,b])=>`<div class="card"><div class="body"><span style="font:650 40px Fraunces,serif;color:var(--moss)">${esc(n)}</span><p style="margin:0">${esc(a)}</p><p class="note" style="margin:0">Measured by: ${esc(b)}</p></div></div>`).join('');
+const TEAM=[['Head of Product and Partnerships','Designs and tests every itinerary; signs rate agreements with homestays, transport and local guides.'],['Head of Operations and Safety','Owns every departure: permits, rosters, safety procedures and incident handling.'],['Head of Sales and Marketing','Runs the website, social media and university outreach; turns enquiries into trips.'],['Head of Finance and Technology','Costing, pricing, GST, payments and the booking system.']];
+document.getElementById('team').innerHTML=TEAM.map(([a,b])=>`<div class="card"><div class="body"><div style="width:56px;height:56px;border-radius:50%;background:var(--moss);display:grid;place-items:center;color:#fff;font:650 22px Fraunces,serif">${a.split(' ')[2][0]}</div><h3 style="margin-top:8px">${esc(a)}</h3><p class="small" style="margin:0">${esc(b)}</p></div></div>`).join('');
+const FAQ=[['How fit do I need to be?','Each trip page states its fitness level. Birds of Kumaon is easy. Myths of the Mist includes one long day of about 3,500 steps down to Nongriat and back up. Rainforest Nights involves wet, uneven trails at night.'],['Can I join on my own?','Yes. Most of our travellers come solo or in pairs. We pair solo travellers of the same gender in twin rooms; a single room can be arranged where available at extra cost.'],['Is GST included in the price?','No. Prices are before GST, which is 5% on tour packages. Each trip page shows the total with GST.'],['What is included?','Stays, all meals, transport from the gateway city, the naturalist, local guides, entry and safari fees, a field kit and travel insurance. Travel to the gateway city is not included.'],['Will I definitely see a tiger?','No one can promise that, and we never will. The Satpura program is built so the trip is worth it without a sighting: tracks, birds, the river and the forest itself.'],['Do you run trips in the monsoon?','Yes, monsoon editions run in Agumbe (frog breeding season) and in Meghalaya for waterfalls. Central Indian parks close from July to September.'],['What happens if a trip is cancelled?','If we cancel because the minimum group is not met or a park closes, you get a full refund or a free move to another date.'],['Do I need my own binoculars or camera?','No. Loaner binoculars come with Birds of Kumaon. Any phone camera works for the workshops; bring your own camera if you have one.'],['How do you choose your local partners?','Every partner is scored on safety, local ownership, environmental practice, service and fair terms. We sign only those averaging 3.5 out of 5 or more.'],['Isn\'t ecotourism just greenwashing?','Often it is, which is why we publish numbers instead of labels. Every trip page shows where each rupee goes, the Canopy Code page lists our caps and rules, and we publish five measured figures each year. We never claim a trip is carbon neutral or has zero impact.'],['Don\'t more tourists harm the forest?','Yes, beyond a point. That is why every trip has a hard cap per group and per season, and why we favour buffer zones, quieter reserves and off-peak dates over the busiest core zones. When a season sells out, we do not add departures.'],['Why not book an eco-resort directly?','You can, and a stay is part of what we book. What we add is the trip around it: a naturalist, a skill curriculum and field certificate, local guides, permits, transport, insurance and a safety plan across four regions, all checked against the same standards.'],['Can my college book a custom program?','Yes. Field Programs are built for groups of 20 to 30 students, with two faculty places free. Request a proposal on the Field Programs page.']];
+const fl=document.getElementById('faqList');fl.innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+document.getElementById('faqQ').addEventListener('input',e=>{const v=e.target.value.toLowerCase().trim();let n=0;fl.querySelectorAll('details').forEach((d,i)=>{const hit=!v||(FAQ[i][0]+' '+FAQ[i][1]).toLowerCase().includes(v);d.style.display=hit?'':'none';if(hit)n++;if(v&&hit)d.open=true});document.getElementById('faqNone').style.display=n?'none':'block'});
+
+
+/* ---------- v2: Canopy Code ---------- */
+const CRIT=[
+ ['Too many people destroy the places they visit','Overcrowding','Hard caps, not targets. At most 12 travellers per expedition and a fixed number of departures per site each season. When they sell out, we do not add more.',['Our tiger programme stays within the NTCA guideline that at most 20% of a reserve\'s core habitat may be used for regulated, low-impact tourism.','We choose buffer zones, quieter reserves such as Satpura, and shoulder-season dates over the busiest core zones.','Seats left are shown on every departure, so the cap is visible.'],'#caps','See the caps table'],
+ ['"Eco" is just a marketing label','Greenwashing','No claim without a number. Every trip page shows its cost breakdown, and every year we publish five measured figures.',['The impact ledger splits each ₹1,000 you pay, trip by trip.','We never use "carbon neutral" or "zero impact".','We are working toward the government\'s Travel for LiFE certification, based on the Sustainable Tourism Criteria of India.'],'#ledger','Open the impact ledger'],
+ ['The money never reaches local people','Leakage','Local first. At least 40% of every trip\'s cost goes to businesses owned in the host area: homestays, guides and drivers.',['A guide from the local community on every trip, paid a fixed fee per day.','Partners are scored on local ownership before we sign them.','2% of every booking goes to a named conservation partner in that region.'],'#ledger','See the local share'],
+ ['Tourists disturb wildlife','Disturbance','A written field code, briefed before every trip and enforced by the naturalist.',['No baiting, no playback calls, no handling of animals.','Red-filter torches on night walks; no flash at close range.','No chasing sightings and no crowding around other vehicles.'],'#fieldcode','Read the field code'],
+ ['Anyone can call themselves an eco operator','Credibility','Outside checks, not self-praise.',['We will seek Ministry of Tourism approval; approved operators sign a pledge on Safe & Honourable Tourism and Sustainable Tourism.','We are working toward Travel for LiFE certification.','Every trip\'s species list goes to eBird or iNaturalist, where anyone can see it.'],'#checks','See the roadmap'],
+ ['Tour operators are just middlemen','Value added','We design what a stay cannot: the learning, the safety and the whole journey.',['Every trip has a skill curriculum, a skill check on the last day and a field certificate, designed by our naturalists.','One booking covers permits, stays, transport, insurance and a written safety plan in four regions.','From Year 2, the Canopy Naturalist Fellowship trains local young people as paid naturalists.'],'#how-we-work','How we run a trip']];
+const ct=document.getElementById('critTabs'),cp=document.getElementById('critPanel');
+ct.innerHTML=CRIT.map((c,i)=>`<button role="tab" id="ctab${i}" aria-controls="critPanel" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(c[0])}<small>${esc(c[1])}</small></button>`).join('');
+function showCrit(i){const c=CRIT[i];ct.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});cp.innerHTML=`<div class="panel" role="tabpanel" aria-labelledby="ctab${i}"><span class="eyebrow">Our rule</span><p class="rule">${esc(c[2])}</p><span class="eyebrow">How it works</span><ul>${c[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="proof" href="${c[4]}">${esc(c[5])} →</a></div>`}
+ct.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showCrit([...ct.children].indexOf(b))});
+ct.addEventListener('keydown',e=>{const bs=[...ct.children];let i=bs.indexOf(document.activeElement);if(i<0)return;if(['ArrowDown','ArrowRight'].includes(e.key))i=(i+1)%bs.length;else if(['ArrowUp','ArrowLeft'].includes(e.key))i=(i-1+bs.length)%bs.length;else return;e.preventDefault();bs[i].focus();showCrit(i)});
+showCrit(0);
+document.getElementById('capRows').innerHTML=TRIPS.map(t=>{const c=CAPS[t.id];const unit=t.id==='tiger'?'students':'travellers';return `<tr><td data-l="Trip"><a href="#${t.id}">${esc(t.name)}</a></td><td data-l="Largest group">${t.id==='tiger'?'30 students, split into groups of 15':c.group+' travellers'}</td><td data-l="Departures">${c.dep}</td><td data-l="Ceiling">${c.ceil} ${unit}</td><td data-l="Year 1 plan">${c.plan} ${unit}</td></tr>`}).join('');
+/* ledger */
+const CAT={stay:['Homestays and food (local)','#2f5636'],guides:['Local guides','#4f7a55'],fees:['Park and safari fees','#7fae74'],transport:['Transport','#a9c2ac'],nat:['Naturalists','#d9c158'],other:['Insurance, kit, contingency','#b9b39a'],cons:['Conservation partner (2%)','#c9663f'],canopy:['Canopy Trails: team, marketing, profit','#55665a']};
+const MAP={mist:{'Stays and meals':'stay','Transport':'transport','Naturalist':'nat','Local guides and storyteller':'guides','Entry fees and boating':'fees','Insurance and field kit':'other','Contingency':'other'},
+ tiger:{'Stays and meals':'stay','Naturalists':'nat','Jeep, walking and boat safaris':'fees','Transport':'transport','Faculty places':'other','Insurance, kit and guest talk':'other','Contingency':'other'},
+ kumaon:{'Stays and meals':'stay','Transport from Delhi':'transport','Naturalist':'nat','Local bird guide':'guides','Entry, kit, binoculars, insurance':'other','Contingency':'other'},
+ agumbe:{'Stays and meals':'stay','Naturalist':'nat','Guided walks and talks':'guides','Transport':'transport','Permits, insurance, kit':'other','Contingency':'other'}};
+function ledgerFor(t){const o={};Object.keys(CAT).forEach(k=>o[k]=0);let cost=0;for(const[k,v]of Object.entries(t.cost)){o[MAP[t.id][k]||'other']+=v;cost+=v}o.cons=t.price*0.02;o.canopy=t.price-cost-o.cons;const per={};for(const k in o)per[k]=o[k]/t.price*1000;return per}
+const lt=document.getElementById('ledTabs');lt.innerHTML=TRIPS.map((t,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">${esc(t.name)}</button>`).join('');
+const lb=document.getElementById('ledBar');lb.innerHTML=Object.keys(CAT).map(k=>`<i style="background:${CAT[k][1]}" title="${esc(CAT[k][0])}"></i>`).join('');
+function showLedger(i){const t=TRIPS[i],p=ledgerFor(t);lt.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const host=p.stay+p.guides+p.fees;
+ document.getElementById('ledHead').textContent=`₹${Math.round(host)} of every ₹1,000 is spent in the host area`;
+ document.getElementById('ledSub').textContent=`${t.name}, ${inr(t.price)} per person. Another ₹${Math.round(p.cons)} goes to the region's conservation partner.`;
+ const ks=Object.keys(CAT);lb.querySelectorAll('i').forEach((el,j)=>{const w=p[ks[j]]/10;requestAnimationFrame(()=>el.style.width=w+'%')});
+ document.getElementById('ledLegend').innerHTML=ks.map(k=>`<div><i style="background:${CAT[k][1]}"></i>${esc(CAT[k][0])}<b>₹${Math.round(p[k])}</b></div>`).join('')}
+lt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showLedger(+b.dataset.i)});
+showLedger(0);
+/* ---------- v2: Market charts ---------- */
+const SIZE=[['2020',9.2,null,'FMI'],['2024',14.0,null,'FMI'],['2025',15.5,21.7,'FMI to IMARC'],['2034–35',41.5,51.2,'Forecasts']];
+const SMAX=55;
+document.getElementById('sizeChart').innerHTML=SIZE.map(([y,lo,hi],i)=>{const top=hi||lo;return `<div class="c"><em>$${lo.toFixed(1)}${hi?'–'+hi.toFixed(1):''} bn</em><div class="bar2${hi?'':' solo'}" data-h="${(top/SMAX*100).toFixed(1)}" style="--d:${i*0.15}s">${hi?`<span class="lo" style="height:${(lo/top*100).toFixed(1)}%"></span><span class="hi"></span>`:'<span class="lo" style="height:100%"></span>'}</div></div>`}).join('');
+document.getElementById('sizeX').innerHTML=SIZE.map(([y,,,src])=>`<div>${y}<small>${src}</small></div>`).join('');
+const PARKS=[['Kaziranga, Assam','visitors, Oct 2024 to May 2025',443636],['Tadoba-Andhari, Maharashtra','online safari bookings, 2025–26',376000],['Kanha, Madhya Pradesh','visitors, 2025',258000],['Bandipur, Karnataka','visitors, 2025',166300],['Dudhwa and Pilibhit, Uttar Pradesh','visitors, 2025–26 season',133000]];
+document.getElementById('parkBars').innerHTML=PARKS.map(([n,l,v],i)=>`<div class="hbar"><span><b>${esc(n)}</b><small>${esc(l)}</small></span><span class="t"><i data-w="${(v/450000*100).toFixed(1)}" style="--d:${i*0.12}s"></i></span><em>${(v/100000).toFixed(2)} L</em></div>`).join('');
+/* ---------- v2: motion ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prog=document.getElementById('prog'),navEl=document.querySelector('.nav');
+function onScroll(){const h=document.documentElement;const max=(h.scrollHeight-h.clientHeight)||1;prog.style.transform=`scaleX(${Math.min(1,h.scrollTop/max)})`;navEl.classList.toggle('scrolled',h.scrollTop>8)}
+addEventListener('scroll',onScroll,{passive:true});
+const fmt=(v,d)=>v.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const to=parseFloat(el.dataset.count),d=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';const put=v=>el.textContent=pre+fmt(v,d)+suf;if(RM){put(to);return}const t0=performance.now(),dur=1500;const step=n=>{const k=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-k,3);put(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function grow(el){el.querySelectorAll('[data-h]').forEach(b=>b.style.height=b.dataset.h+'%');el.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')}
+function fire(el){el.classList.add('in');if(el.dataset.count)countUp(el);if(el.classList.contains('grow'))grow(el)}
+const io=('IntersectionObserver' in window)&&!RM?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fire(e.target);io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -30px 0px'}):null;
+function armView(v){const sel='.band h2,.band .lede,.band .eyebrow,.card,.steps li,.stat,.kpi,.tile,.hbar,.funnel>div,.posmap,.never,.tbl,.bigpair';
+ v.querySelectorAll(sel).forEach(el=>{if(el.closest('.hero')||el.classList.contains('in'))return;if(!el.classList.contains('reveal')){el.classList.add('reveal');const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',(Math.min(sib,5)*0.08)+'s')}
+  if(io)io.observe(el);else el.classList.add('in')});
+ v.querySelectorAll('[data-count],.grow').forEach(el=>{if(el.dataset.done&&!el.classList.contains('grow'))return;if(io)io.observe(el);else fire(el)})}
+/* code page anchors */
+document.querySelector('#v-code .band.pale:not(#caps)').id='fieldcode';
+document.querySelector('#v-code .never').parentElement.querySelector('.steps').parentElement.id='checks';
+/* hero slideshow + rotating line + marquee */
+const SL=[['hero','Clouds over the Khasi hills, Meghalaya'],['mist','Double-decker root bridge, Nongriat'],['tiger','Tiger country, Central India'],['kumaon','Kumaon ridges, Uttarakhand'],['agumbe','Malabar gliding frog, Western Ghats']];
+const slides=document.getElementById('slides'),snav=document.getElementById('slideNav'),scap=document.getElementById('slideCap');
+slides.innerHTML=SL.map(([k],i)=>`<img src="${k}.jpg" alt="${esc(ALT[k])}"${i?' loading="lazy"':''}>`).join('');
+slides.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>im.remove()));
+snav.innerHTML=SL.map(([,c],i)=>`<button aria-label="Photo ${i+1}: ${esc(c)}"></button>`).join('');
+let si=0,stimer;function show(i){si=i;slides.querySelectorAll('img').forEach((im,j)=>im.classList.toggle('on',j===i));snav.querySelectorAll('button').forEach((b,j)=>{b.classList.remove('on');if(j===i){void b.offsetWidth;b.classList.add('on')}b.setAttribute('aria-current',j===i)});scap.textContent=SL[i][1];clearTimeout(stimer);if(!RM)stimer=setTimeout(()=>show((si+1)%SL.length),6000)}
+snav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...snav.children].indexOf(b))});
+show(0);
+const ROT=['learn birds by their calls','read tiger tracks on foot','find frogs by torchlight','walk a forest where nothing may leave'];
+let ri=0;const rot=document.getElementById('rot');
+if(!RM)setInterval(()=>{if(document.hidden)return;rot.classList.add('out');setTimeout(()=>{ri=(ri+1)%ROT.length;rot.textContent=ROT[ri];rot.classList.remove('out')},350)},3400);
+const MQ=['Birding by ear','Reading pugmarks','Macro photography','Field journaling','Frog calls at night','Khasi legends','eBird checklists','Camera-trap reading','Living root bridges','Small groups only'];
+document.getElementById('mq').innerHTML=[...MQ,...MQ].map(x=>`<span>${esc(x)}</span>`).join('');
+
+/* menu */
+const mb=document.getElementById('menuBtn'),links=document.getElementById('links');
+mb.addEventListener('click',()=>{const o=links.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+
+/* router */
+const VIEWS=['home','expeditions','field-programs','how-we-work','code','market','about','policies','faq','contact'];
+const SUB={planner:'home',enquire:'field-programs',ledger:'code',caps:'code',critique:'code',fieldcode:'code',checks:'code'};
+function route(){let h=decodeURIComponent(location.hash.slice(1))||'home';let target=null;
+ modal.classList.remove('open');links.classList.remove('open');
+ if(h==='sustainability')h='code';
+ if(SUB[h]){target=h;h=SUB[h]}
+ const trip=TRIPS.find(t=>t.id===h);
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+ if(trip){const v=document.getElementById('v-trip');if(current!==trip.id){v.innerHTML=tripPage(trip);current=trip.id;bindTrip(trip)}v.classList.add('on');paintArt(v);armView(v)}
+ else{if(!VIEWS.includes(h))h='home';const v=document.getElementById('v-'+h);v.classList.add('on');paintArt(v);armView(v)}
+ document.querySelectorAll('.links a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h||(trip&&a.getAttribute('href')===(trip.line==='Expedition'?'#expeditions':'#field-programs'))?'page':'false'));
+ if(target){const el=document.getElementById(target);requestAnimationFrame(()=>el&&el.scrollIntoView())}else window.scrollTo(0,0);
+ document.title=(trip?trip.name+' · ':'')+'Canopy Trails';}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
