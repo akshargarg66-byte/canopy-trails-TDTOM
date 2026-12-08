@@ -268,6 +268,13 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 .bigpair{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font:650 clamp(40px,6vw,72px)/1 Fraunces,Georgia,serif;color:var(--lichen)}
 .bigpair .arr{font-size:.5em;color:#b5c8b7}
 .src{columns:2 320px;column-gap:32px;padding-left:20px;font-size:14px}.src li{margin:0 0 8px;break-inside:avoid}
+.band.has-bg{position:relative;overflow:hidden;min-height:min(64vh,600px);display:flex;align-items:flex-end;padding-top:clamp(110px,14vw,190px)}
+.band.has-bg>.art.bg{position:absolute;inset:0;z-index:0;background:var(--deep)}
+.band.has-bg>.art.bg::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0b1a1066 0%,#0b1a1099 45%,#0b1a10f2 100%)}
+.band.has-bg>.art.bg>img{animation:kb 14s ease-out both}
+.band.has-bg>.wrap{position:relative;z-index:2;width:100%}
+.band.has-bg .lede{color:#e4ede1}
+@media(prefers-reduced-motion:reduce){.band.has-bg>.art.bg>img{animation:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.slides img.on{animation:none}.marquee .track{animation:none}.slide-nav button.on::after{animation:none;transform:scaleX(1)}.posmap .pt.us i{animation:none}.trip-card,.card .art img,.tile{transition:none}}
 </style>
 </head>
@@ -523,7 +530,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 
 <!-- HOW WE WORK -->
 <section class="view" id="v-how-we-work">
-  <div class="band dark">
+  <div class="band dark has-bg"><div class="art bg" data-k="jeep"></div>
     <div class="wrap"><span class="tag">How we work</span><h1>"Fully planned" is a promise. Here is how we keep it.</h1><p class="lede">From the moment you enquire to two weeks after you're home, every trip follows the same ten steps, the same safety standards and the same partner checks.</p></div>
   </div>
   <div class="band">
@@ -692,7 +699,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 
 <!-- MARKET -->
 <section class="view" id="v-market">
-  <div class="band dark" style="padding-top:clamp(56px,8vw,110px)">
+  <div class="band dark has-bg"><div class="art bg" data-k="ghats"></div>
     <div class="wrap">
       <span class="tag">Market</span>
       <h1>Ecotourism in India is growing fast.<br><em>We only need a sliver of it.</em></h1>
@@ -840,7 +847,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 
 <!-- ABOUT -->
 <section class="view" id="v-about">
-  <div class="band dark">
+  <div class="band dark has-bg"><div class="art bg" data-k="safari"></div>
     <div class="wrap g2">
       <div><span class="tag">About us</span><h1>We started with a question: why do most nature trips teach nothing?</h1></div>
       <div><p class="lede">Most wildlife holidays in India are either expensive lodge stays or a jeep seat booked online. Neither leaves you knowing much more about the forest. Canopy Trails sits in between: mid-priced, small-group trips where learning is the product.</p></div>
@@ -868,7 +875,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 
 <!-- POLICIES -->
 <section class="view" id="v-policies">
-  <div class="band dark"><div class="wrap"><span class="tag">Policies</span><h1>Booking, payment and cancellation</h1><p class="lede">Plain rules, written so you can read them in two minutes.</p></div></div>
+  <div class="band dark has-bg"><div class="art bg" data-k="fog"></div><div class="wrap"><span class="tag">Policies</span><h1>Booking, payment and cancellation</h1><p class="lede">Plain rules, written so you can read them in two minutes.</p></div></div>
   <div class="band"><div class="wrap">
     <table class="tbl stack"><thead><tr><th>Topic</th><th>Rule</th></tr></thead><tbody>
       <tr><td>Deposit</td><td>30% of the trip price to confirm your seat</td></tr>
@@ -885,7 +892,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 
 <!-- FAQ -->
 <section class="view" id="v-faq">
-  <div class="band dark"><div class="wrap"><span class="tag">FAQ</span><h1>Questions travellers ask us</h1></div></div>
+  <div class="band dark has-bg"><div class="art bg" data-k="rhino"></div><div class="wrap"><span class="tag">FAQ</span><h1>Questions travellers ask us</h1></div></div>
   <div class="band"><div class="wrap">
     <label for="faqQ">Search the answers</label>
     <input id="faqQ" type="search" placeholder="Try fitness, solo, GST, monsoon">
@@ -896,7 +903,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 
 <!-- CONTACT -->
 <section class="view" id="v-contact">
-  <div class="band dark"><div class="wrap"><span class="tag">Contact</span><h1>Plan a trip with a naturalist</h1><p class="lede">We reply within four working hours with an itinerary, price and dates.</p></div></div>
+  <div class="band dark has-bg"><div class="art bg" data-k="binoc"></div><div class="wrap"><span class="tag">Contact</span><h1>Plan a trip with a naturalist</h1><p class="lede">We reply within four working hours with an itinerary, price and dates.</p></div></div>
   <div class="band"><div class="wrap g2" style="align-items:start">
     <form class="card" id="cForm"><div class="body">
       <label for="cName">Name</label><input id="cName" required>
@@ -927,7 +934,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
       <div><h3>Help</h3><a href="#faq">FAQ</a><a href="#policies">Policies</a><a href="#contact">Contact</a><a href="#planner">Find my trip</a></div>
     </div>
     <p class="note" style="margin-top:28px;color:#8fa592">A student project for the Tour Design and Tour Operations Management course, IIM Sirmaur. Departure dates are samples; bookings and payments on this site are demonstrations only.</p>
-    <p class="note" style="color:#8fa592">Photos via Unsplash: Simanta Saha (Meghalaya hills), Abhishek Tirkey (Nongriat root bridge), Srivenkata Subramanian (Kanha tiger), Rishabh Nimje (Uttarakhand peaks), Mosharraf Hossain (Sattal laughingthrush), Harsh Tank (Malabar gliding frog), manjeet singh (Uttarakhand village).</p>
+    <p class="note" style="color:#8fa592">Photos via Unsplash: Simanta Saha (Meghalaya hills), Abhishek Tirkey (Nongriat root bridge), Srivenkata Subramanian (Kanha tiger), Rishabh Nimje (Uttarakhand peaks), Mosharraf Hossain (Sattal laughingthrush), Harsh Tank (Malabar gliding frog), manjeet singh (Uttarakhand village), Vincenzo Cassano (Kaziranga jeep), Zoshua Colah (Western Ghats aerial), Madhushree Narayan (Ranthambore safari), Abhishek Kirloskar (Western Ghats valley), Neelakshi Singh (Kaziranga rhino), Annie Spratt (birdwatcher).</p>
   </div>
 </footer>
 
@@ -1061,7 +1068,8 @@ function scene(k){
  return '';
 }
 const ALT={hero:'Clouds rolling over forested hills in Meghalaya',mist:'The double-decker living root bridge at Nongriat, Meghalaya',tiger:'A Bengal tiger walking through forest in Kanha, Madhya Pradesh',kumaon:'Snow peak above oak and conifer ridges in Uttarakhand','kumaon-bird':'A white-crested laughingthrush at Sattal, Uttarakhand',agumbe:'A Malabar gliding frog in the Western Ghats',village:'Terraced fields and forest on a Uttarakhand hillside'};
-const BASE={'kumaon-bird':'kumaon',village:'kumaon'};
+const BASE={'kumaon-bird':'kumaon',village:'kumaon',jeep:'tiger',ghats:'agumbe',safari:'tiger',fog:'kumaon',rhino:'hero',binoc:'kumaon'};
+Object.assign(ALT,{jeep:'A safari jeep on a forest road in Kaziranga National Park, Assam',ghats:'Forested hills of the Western Ghats at sunset',safari:'A naturalist standing in an open safari vehicle in Ranthambore forest',fog:'Cloud over green valleys in the Western Ghats',rhino:'A one-horned rhino grazing beside a cattle egret in Kaziranga',binoc:'A birdwatcher looking through binoculars in a forest'});
 function paintArt(root=document){root.querySelectorAll('.art[data-k]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const k=el.dataset.k;const keep=[...el.querySelectorAll('.badge')].map(b=>b.outerHTML).join('');el.innerHTML=scene(BASE[k]||k)+`<img src="${k}.jpg" alt="${esc(ALT[k]||'')}" loading="lazy">`+keep;const im=el.querySelector('img');im.addEventListener('error',()=>im.remove())})}
 
 /* ---------- cards ---------- */
