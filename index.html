@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a naturalist's field journal written for curious young travellers: warm, exact, never salesy.
-   IDEA: the site behaves like a trail map plus field notebook: every trip is a page of observations, days, skills and costs.
+   IDEA: the site behaves like a trail map plus field notebook: every trip is a page of places, days and costs.
    PICTURE: layered landscape scenes per region (mist hills, tiger country, Himalayan ridge, rainforest night), with photo slots on top.
    COLOUR and TYPE: deep canopy green field, moss support, lichen-yellow accent; Fraunces for titles, Manrope for text.
    LAYOUT: full-bleed scene bands, content to 1240px, cards in wrapping grids, one column below 600px. */
@@ -275,6 +275,31 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 .band.has-bg>.wrap{position:relative;z-index:2;width:100%}
 .band.has-bg .lede{color:#e4ede1}
 @media(prefers-reduced-motion:reduce){.band.has-bg>.art.bg>img{animation:none}}
+.dtype{display:inline-block;margin-top:6px;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--pale);color:var(--moss)}
+.dtype.t-found{background:var(--lichen);color:var(--lichen-ink)}
+.dtype.t-slow{background:#e9e4d6;color:#5b5236}
+.dtype.t-local{background:#f3e3d9;color:#8a3f1f}
+.opt{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
+.found-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--moss)}
+.found-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lichen);box-shadow:0 0 0 3px color-mix(in srgb,var(--lichen) 35%,transparent)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px;counter-reset:fl}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.flow{grid-template-columns:minmax(0,1fr)}}
+.flow>div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px 20px}
+.flow>div::before{counter-increment:fl;content:counter(fl);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--deep);color:var(--lichen);font:650 18px Fraunces,Georgia,serif;margin-bottom:12px}
+.flow>div:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:28px;font-size:20px;color:var(--moss);z-index:2}
+@media(max-width:900px){.flow>div::after{display:none}}
+.flow h3{margin:0 0 6px}.flow p{margin:0;font-size:15px}
+.gap2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+@media(max-width:760px){.gap2{grid-template-columns:minmax(0,1fr)}}
+.gap2>div{border-radius:20px;padding:24px;border:1px solid #ffffff24;background:#ffffff09}
+.gap2 h3{color:#fff;margin:0 0 10px}.gap2 ul{margin:0;padding-left:20px;color:#d5e2d6}.gap2 li{margin:8px 0}.gap2 small{color:#9fb8a3}
+.atlas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:860px){.atlas{grid-template-columns:minmax(0,1fr)}}
+.atlas-card{background:var(--deep);color:#fff;border-radius:22px;padding:24px;font-size:14.5px}
+.atlas-card .row2{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 0;border-bottom:1px dashed #ffffff26}
+.atlas-card .row2:last-child{border-bottom:0}.atlas-card b{color:var(--lichen)}
+.atlas-card small{color:#9fb8a3}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.slides img.on{animation:none}.marquee .track{animation:none}.slide-nav button.on::after{animation:none;transform:scaleX(1)}.posmap .pt.us i{animation:none}.trip-card,.card .art img,.tile{transition:none}}
 </style>
 </head>
@@ -310,9 +335,9 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
     <div class="inner">
       <span class="tag">Small-group nature trips across India</span>
       <h1>Your eco-adventure,<br><em>fully planned.</em></h1>
-      <p class="rotline">This season, <span class="rot" id="rot">learn birds by their calls</span>.</p>
-      <p>Small groups led by naturalists, a local guide on every trip, and a skill you keep. Capped numbers, published costs, no greenwashing.</p>
-      <div class="row"><a class="btn btn-a" href="#expeditions">See the expeditions</a><a class="btn btn-o" href="#code">Why we're different</a></div>
+      <p class="rotline">This season, <span class="rot" id="rot">sleep in a fossil village in Meghalaya</span>.</p>
+      <p>Nature trips to places you won't find on your feed. We find them, check them in person and plan everything: small groups, local hosts, published costs.</p>
+      <div class="row"><a class="btn btn-a" href="#expeditions">See the expeditions</a><a class="btn btn-o" href="#how">How it works</a></div>
     </div>
     <p class="slide-cap" id="slideCap" aria-live="off"></p>
     <div class="slide-nav" id="slideNav" aria-label="Hero photos"></div>
@@ -324,15 +349,45 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
     <div class="wrap stats">
       <div class="stat"><b data-count="4">4</b><span>regions, from Meghalaya's mist to the Western Ghats</span></div>
       <div class="stat"><b data-count="12">12</b><span>travellers at most on an expedition, with fixed departures each season</span></div>
-      <div class="stat"><b data-count="40" data-suf="%+">40%+</b><span>of every trip's cost spent with businesses owned in the host area</span></div>
+      <div class="stat"><b data-count="8">8</b><span>"Found by Canopy" places across our four trips, each checked in person</span></div>
       <div class="stat"><b data-count="2" data-suf="%">2%</b><span>of each booking goes to a local conservation partner</span></div>
+    </div>
+  </div>
+
+  <div class="band" id="how">
+    <div class="wrap">
+      <span class="eyebrow">How Canopy Trails works</span>
+      <h2>Off the feed, <em>fully planned</em></h2>
+      <p class="lede">India's best nature places are often the hardest to find: community-run homestays, village eco-projects and quiet reserves with no website and no Instagram. We find them, check them and build them into trips you can book in one go.</p>
+      <div class="flow">
+        <div><h3>We scout</h3><p>Our team visits places in person and scores each host on safety, local ownership, environmental practice, service and fair terms. The ones that pass join the Canopy Atlas.</p></div>
+        <div><h3>We pair</h3><p>Every trip pairs a landscape you've heard of, such as the Nongriat root bridges or Satpura, with one or two "Found by Canopy" places you haven't.</p></div>
+        <div><h3>We plan everything</h3><p>Permits, stays, transport, a naturalist, a local guide, insurance and a written safety plan, all in one booking.</p></div>
+        <div><h3>Local hosts earn</h3><p>Hosts get bookings they couldn't reach alone, paid fairly and in advance. 40%+ of every trip's cost stays in the host area.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band dark">
+    <div class="wrap">
+      <span class="eyebrow">The gap we fill</span>
+      <h2>Travellers want undiscovered places. <em>Those places can't be found.</em></h2>
+      <div class="gap2">
+        <div><h3>What travellers want</h3><ul>
+          <li><b>81%</b> of Indian travellers are open to lesser-known destinations, and <b>88%</b> like the idea of going somewhere that hasn't filled their social feeds. <small>(Skyscanner, 2026)</small></li>
+          <li>Searches for "hidden gems India" rose <b>400%</b>. <small>(Google travel trends, 2026)</small></li></ul></div>
+        <div><h3>What the places lack</h3><ul>
+          <li>Many rural homestays have no working website, social media or online booking, which limits their visibility. <small>(Research on rural homestays in India)</small></li>
+          <li>Hosts report limited digital marketing skills, little professional content and poor internet. <small>(Study of homestays in Mirik, Darjeeling)</small></li></ul></div>
+      </div>
+      <div class="row" style="margin-top:22px"><a class="btn btn-a" href="#market">See the full market</a></div>
     </div>
   </div>
 
   <div class="band">
     <div class="wrap">
       <h2>Four journeys, four kinds of wild</h2>
-      <p class="lede">Each trip is built around one landscape and one thing you will learn to do there. Pick by place, by season or by the skill you want.</p>
+      <p class="lede">Each trip pairs a landscape you know with places you won't find online. Pick by place or by season.</p>
       <div class="grid" id="homeTrips"></div>
     </div>
   </div>
@@ -356,7 +411,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
       <div>
         <span class="eyebrow">Why now</span>
         <h2>A ₹1.9 lakh crore market.<br><em>We need 550 travellers.</em></h2>
-        <p class="lede">India's ecotourism market is growing at close to 10% a year, and Indian travellers say sustainability now shapes when and where they go. Canopy Trails does not need mass tourism to work. It needs a few hundred people who want to learn.</p>
+        <p class="lede">India's ecotourism market is growing at close to 10% a year, and Indian travellers say sustainability now shapes when and where they go. Canopy Trails does not need mass tourism to work. It needs a few hundred people who want somewhere new.</p>
         <a class="btn btn-a" href="#market">See the market</a>
       </div>
       <div class="kpis">
@@ -374,7 +429,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
         <h3>Fantasy over reality</h3>
         <p>Travellers are seeking places shaped by myth and folklore. In Meghalaya, the Khasi legends of sacred groves, serpents and waterfalls are not a show: they are the reason forests survive. Our Myths of the Mist trip follows them, story by story.</p>
         <h3>The rise of the hobby holiday</h3>
-        <p>More travellers, especially Gen Z, want to come home with a new interest. So every trip has a skill outcome: birding by ear, reading tracks and signs, macro photography, or keeping a proper field journal.</p>
+        <p>More travellers, especially Gen Z, want to come home with a new interest. So every expedition offers optional naturalist sessions, such as birding by ear, frog calls or bird photography. They're there if you want them, and never forced into the day.</p>
       </div>
       <div class="art" data-k="mist" style="aspect-ratio:4/3;border-radius:22px"></div>
     </div>
@@ -384,10 +439,10 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
     <div class="wrap">
       <h2>What a Canopy Trails trip feels like</h2>
       <ol class="steps">
-        <li><b>A briefing before you pack</b>An online call two weeks out: kit list, fitness level, the skill you will learn, and the code of conduct.</li>
-        <li><b>A naturalist at your side</b>One trained naturalist for every 10 to 15 travellers, plus a guide from the local community.</li>
-        <li><b>Days with a purpose</b>Dawn walks, field sessions and evening talks, each tied to the day's skill.</li>
-        <li><b>A certificate you earn</b>A short skill check on the last day, a field certificate, and your species list uploaded to eBird or iNaturalist.</li>
+        <li><b>A briefing before you pack</b>An online call two weeks out: kit list, fitness level, the route and the code of conduct.</li>
+        <li><b>A naturalist and a local host</b>One trained naturalist for every 10 to 15 travellers, plus a guide from the local community.</li>
+        <li><b>Days with variety</b>Wild time, village life, slow mornings, and at least one place you won't find online. Each day on the itinerary is tagged so you know what to expect.</li>
+        <li><b>Depth if you want it</b>Optional naturalist sessions on most evenings, and your species list shared to eBird or iNaturalist.</li>
       </ol>
     </div>
   </div>
@@ -402,7 +457,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
       <div class="card"><div class="body">
         <b>What draws you most?</b>
         <div class="opts" id="qInterest">
-          <button class="chip" data-v="culture" aria-pressed="false">Stories and culture</button>
+          <button class="chip" data-v="culture" aria-pressed="false">Villages and stories</button>
           <button class="chip" data-v="wildlife" aria-pressed="false">Big wildlife</button>
           <button class="chip" data-v="birds" aria-pressed="false">Birds</button>
           <button class="chip" data-v="night" aria-pressed="false">Night creatures</button>
@@ -437,18 +492,16 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 <section class="view" id="v-expeditions">
   <div class="hero" style="min-height:52vh">
     <div class="art" data-k="kumaon"></div>
-    <div class="inner"><span class="tag">Expeditions</span><h1>Small groups. Big landscapes.</h1><p>Fixed departures for travellers aged 18 to 35 and anyone who travels like them. Maximum 12 people, one naturalist, one skill.</p></div>
+    <div class="inner"><span class="tag">Expeditions</span><h1>Small groups. Big landscapes.</h1><p>Fixed departures for travellers aged 18 to 35 and anyone who travels like them. Maximum 12 people, one naturalist, and at least one place you won't find online.</p></div>
   </div>
   <div class="band">
     <div class="wrap">
-      <div class="row" style="margin-bottom:10px"><b>Filter by skill:</b>
+      <div class="row" style="margin-bottom:10px"><b>What draws you:</b>
         <div class="row" id="fSkill">
           <button class="chip" data-v="all" aria-pressed="true">All</button>
-          <button class="chip" data-v="journal" aria-pressed="false">Field journaling</button>
-          <button class="chip" data-v="birding" aria-pressed="false">Birding</button>
-          <button class="chip" data-v="photo" aria-pressed="false">Photography</button>
-          <button class="chip" data-v="tracking" aria-pressed="false">Tracks and signs</button>
-          <button class="chip" data-v="herping" aria-pressed="false">Frogs and reptiles</button>
+          <button class="chip" data-v="culture" aria-pressed="false">Villages and stories</button>
+          <button class="chip" data-v="birds" aria-pressed="false">Birds</button>
+          <button class="chip" data-v="night" aria-pressed="false">Night walks</button>
         </div>
       </div>
       <div class="row" style="margin-bottom:24px"><label for="fMonth" style="margin:0">Travel month:</label><select id="fMonth" style="width:auto"></select></div>
@@ -531,7 +584,28 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 <!-- HOW WE WORK -->
 <section class="view" id="v-how-we-work">
   <div class="band dark has-bg"><div class="art bg" data-k="jeep"></div>
-    <div class="wrap"><span class="tag">How we work</span><h1>"Fully planned" is a promise. Here is how we keep it.</h1><p class="lede">From the moment you enquire to two weeks after you're home, every trip follows the same ten steps, the same safety standards and the same partner checks.</p></div>
+    <div class="wrap"><span class="tag">How we work</span><h1>"Fully planned" is a promise. Here is how we keep it.</h1><p class="lede">From scouting a place in person to two weeks after you're home, every trip follows the same eleven steps, the same safety standards and the same partner checks.</p></div>
+  </div>
+  <div class="band" id="atlas">
+    <div class="wrap atlas">
+      <div>
+        <span class="eyebrow">The Canopy Atlas</span>
+        <h2>Our map of places <em>you won't find online</em></h2>
+        <p class="lede">The Atlas is our own list of community-run homestays, village eco-projects, quiet reserves and local guides. Every entry has been visited by our team and scored before a single traveller goes.</p>
+        <p>We don't sell the Atlas or publish it. It's what our trips are built from, and it grows every season as we scout new places. Because we cap group sizes, the places in it stay quiet.</p>
+      </div>
+      <div class="atlas-card" aria-label="Example of an Atlas entry">
+        <small>Example Atlas entry (illustrative)</small>
+        <div class="row2"><span>Place</span><b>Village homestay, Mawlyngbna</b></div>
+        <div class="row2"><span>Run by</span><span>Local family, village tourism group</span></div>
+        <div class="row2"><span>Safety</span><b>4 / 5</b></div>
+        <div class="row2"><span>Local ownership</span><b>5 / 5</b></div>
+        <div class="row2"><span>Environmental practice</span><b>4 / 5</b></div>
+        <div class="row2"><span>Service</span><b>3.5 / 5</b></div>
+        <div class="row2"><span>Fair terms</span><b>4 / 5</b></div>
+        <div class="row2"><span>Group cap</span><span>8 guests a night</span></div>
+      </div>
+    </div>
   </div>
   <div class="band">
     <div class="wrap">
@@ -757,6 +831,19 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 
   <div class="band dark">
     <div class="wrap">
+      <span class="eyebrow">The information gap</span>
+      <h2>Demand for hidden places is high. <em>Supply is invisible.</em></h2>
+      <div class="kpis" style="margin-top:24px">
+        <div class="kpi"><b data-count="81" data-suf="%">81%</b><span>of Indian travellers are open to visiting lesser-known destinations</span><small>Skyscanner, via Business Today (2026)</small></div>
+        <div class="kpi"><b data-count="88" data-suf="%">88%</b><span>like the idea of travelling somewhere that hasn't filled their social feeds</span><small>Skyscanner, via Business Today (2026)</small></div>
+        <div class="kpi"><b data-count="400" data-suf="%">400%</b><span>rise in searches for "hidden gems India"</span><small>Google travel trends, via Outlook Traveller (2026)</small></div>
+      </div>
+      <p class="lede" style="margin-top:24px">On the supply side, research on rural homestays finds many lack functional websites, social media and online booking, which severely limits their visibility. A study in Mirik, Darjeeling found limited digital marketing skills, little professional content and poor connectivity. Canopy Trails sits in the middle: it finds these places, checks them and fills them with the right travellers.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
       <span class="eyebrow">What travellers say</span>
       <h2>Indian travellers want <em>less crowded, more responsible</em> trips</h2>
       <div class="kpis" style="margin-top:24px">
@@ -764,7 +851,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
         <div class="kpi"><b>2 in 5</b><span>plan to travel outside peak season; 55% of them to reduce pressure on destinations</span><small>Booking.com, 2026</small></div>
         <div class="kpi"><b data-count="73" data-suf="%">73%</b><span>prioritise sustainable options when booking, against 42% globally</span><small>Booking.com, 2025</small></div>
       </div>
-      <p class="lede" style="margin-top:24px">Small groups, off-peak departures and published costs are what these travellers say they are looking for. That is the Canopy Trails product.</p>
+      <p class="lede" style="margin-top:24px">Small groups, off-peak departures, quieter places and published costs are what these travellers say they want. That is the Canopy Trails product.</p>
     </div>
   </div>
 
@@ -801,16 +888,16 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
     <div class="wrap g2">
       <div>
         <span class="eyebrow">Positioning</span>
-        <h2>Between the lodge <em>and the jeep seat</em></h2>
-        <p class="lede">Most wildlife trips in India are either expensive lodge stays or a safari seat booked online. Neither teaches much. Canopy Trails is mid-priced, and learning is the product.</p>
+        <h2>Off the usual circuit, <em>without the guesswork</em></h2>
+        <p class="lede">Lodges and online safari seats keep travellers on the famous circuit. Self-planned offbeat trips reach new places, but you carry the risk of finding, checking and booking everything. Canopy Trails reaches the same hidden places, fully planned, at a mid-range price.</p>
         <p class="small muted">Our own view of the market, not survey data.</p>
       </div>
-      <div class="posmap" role="img" aria-label="Positioning map: price against depth of learning. Luxury lodges are high price, low learning. Online safari seats are low price, low learning. Specialist foreign-led tours are high price, high learning. Canopy Trails is mid price, high learning.">
+      <div class="posmap" role="img" aria-label="Positioning map: price against how far off the usual circuit a trip goes. Luxury lodges are high price, on the circuit. Online safari seats are low price, on the circuit. Self-planned offbeat trips are low price and off the circuit, but unplanned. Canopy Trails is mid price, off the circuit and fully planned.">
         <div class="pt" style="left:22%;top:18%"><i></i>Luxury wildlife lodges</div>
         <div class="pt" style="left:20%;top:80%"><i></i>Online safari seat</div>
-        <div class="pt" style="left:80%;top:16%"><i></i>Specialist foreign-led tours</div>
+        <div class="pt" style="left:80%;top:84%"><i></i>Self-planned offbeat trips (you carry the risk)</div>
         <div class="pt us" style="left:76%;top:52%"><i></i>Canopy Trails</div>
-        <span class="ax" style="left:50%;bottom:-28px;transform:translateX(-50%)">Depth of learning →</span>
+        <span class="ax" style="left:50%;bottom:-28px;transform:translateX(-50%)">Off the usual circuit →</span>
         <span class="ax" style="left:-36px;top:50%;transform:rotate(-90deg) translateX(-50%);transform-origin:0 0">Price →</span>
       </div>
     </div>
@@ -839,6 +926,13 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
         <li><a href="https://icsf.net/?p=22289" target="_blank" rel="noopener">ICSF: Mangalajodi Ecotourism Trust UNWTO award</a></li>
         <li><a href="https://sustainable.tourism.gov.in/About-TFL.html" target="_blank" rel="noopener">Ministry of Tourism: Travel for LiFE certification</a></li>
         <li><a href="https://business-standard.com/amp/article/news-cm/comprehensive-sustainable-tourism-criteria-for-india-stci-117041000920_1.html" target="_blank" rel="noopener">Business Standard: Sustainable Tourism Criteria for India and the operator pledge</a></li>
+        <li><a href="https://www.businesstoday.in/lifestyle/travel/story/fewer-crowds-slower-days-why-indian-travellers-are-looking-beyond-bucket-list-cities-538963-2026-06-25" target="_blank" rel="noopener">Business Today (2026): Skyscanner, travellers open to lesser-known destinations</a></li>
+        <li><a href="https://www.outlooktraveller.com/destinations/india/google-trends-sees-a-400-rise-in-hidden-gems-searches-7-places-to-explore" target="_blank" rel="noopener">Outlook Traveller (2026): 400% rise in "hidden gems" searches</a></li>
+        <li><a href="https://aseestant.ceon.rs/index.php/turizam/article/download/61867/30682/" target="_blank" rel="noopener">Turizam journal: social media use among rural homestay operators</a></li>
+        <li><a href="https://ejournal.lucp.net/index.php/ijrtbt/article/download/5055/4137?inline=1" target="_blank" rel="noopener">Karim: Role of digital media in promoting homestays in Mirik, Darjeeling</a></li>
+        <li><a href="https://www.viacation.com/attractions/mawlyngbna-in-meghalaya" target="_blank" rel="noopener">Mawlyngbna: community-run village tourism, Meghalaya</a></li>
+        <li><a href="https://india.mongabay.com/2025/10/conserving-caves-through-ecotourism-in-meghalaya-interview/" target="_blank" rel="noopener">Mongabay India (2025): community cave ecotourism at Mawmluh</a></li>
+        <li><a href="https://www.incredibleindia.gov.in/en/madhya-pradesh/pachmarhi/satpura-national-park" target="_blank" rel="noopener">Incredible India: Satpura, India's walking-safari tiger reserve</a></li>
       </ol>
       <p class="note">Rupee figures use ₹88 per US dollar. Year 1 figures are Canopy Trails planning numbers.</p>
     </div>
@@ -849,8 +943,8 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
 <section class="view" id="v-about">
   <div class="band dark has-bg"><div class="art bg" data-k="safari"></div>
     <div class="wrap g2">
-      <div><span class="tag">About us</span><h1>We started with a question: why do most nature trips teach nothing?</h1></div>
-      <div><p class="lede">Most wildlife holidays in India are either expensive lodge stays or a jeep seat booked online. Neither leaves you knowing much more about the forest. Canopy Trails sits in between: mid-priced, small-group trips where learning is the product.</p></div>
+      <div><span class="tag">About us</span><h1>We started with a question: why are India's best nature places so hard to find?</h1></div>
+      <div><p class="lede">Community-run homestays, village eco-projects and quiet reserves rarely show up on booking sites or social feeds, so travellers end up in the same crowded parks. Canopy Trails closes that gap: we find these places, check them in person and plan the whole trip.</p></div>
     </div>
   </div>
   <div class="band">
@@ -860,7 +954,7 @@ h1 em,h2 em{font-style:italic;color:var(--lichen)}
         <h2>Why "Canopy"</h2>
         <p>A forest canopy is the layer where most life happens and where most visitors never look. Our trips are about looking up, looking closer and listening: to birds in Kumaon, to frogs in Agumbe, to stories in Meghalaya.</p>
         <h2>Who we are</h2>
-        <p>Canopy Trails is a domestic, special-interest tour operator. We design and run every trip ourselves and work with local partners for stays, transport and guiding. We do not own lodges or vehicles, so our money goes to the places we visit.</p>
+        <p>Canopy Trails is a domestic ecotourism tour operator. We scout places in person, keep the best in our Canopy Atlas, and design and run every trip ourselves. Local partners provide stays, transport and guiding. We do not own lodges or vehicles, so our money goes to the places we visit.</p>
       </div>
     </div>
   </div>
@@ -961,55 +1055,66 @@ const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const TRIPS=[
-{id:'mist',art:'mist',name:'Myths of the Mist',region:'Meghalaya',line:'Expedition',days:6,nights:5,gateway:'Guwahati',group:'8–12',price:35500,fitness:'Moderate: one long day of about 3,500 steps',skills:['journal'],skillText:'Keep a field journal of 30 species and explain how a living root bridge is grown',interest:'culture',months:[0,1,2,3,9,10,11],monsoon:[],
- tagline:'Six days through Khasi legends and the forests they protect.',
- intro:'Each day pairs one Khasi legend with the ecology behind it. You walk the Mawphlang Sacred Forest, protected for over 800 years by one rule: nothing leaves. You descend about 3,500 steps to the double-decker living root bridge at Nongriat and sleep in the village below. By the end you can explain how roots become bridges, and why stories keep forests standing.',
- itin:[['Guwahati → Shillong','Arrival and the first stories','Drive up to Shillong. In the evening a Khasi storyteller introduces the legends the trip will visit, including U Thlen and Ka Likai.','How to keep a field journal'],
-  ['Shillong → Mawphlang → Sohra','The sacred forest','A guided walk in Mawphlang Sacred Forest, among moss, epiphytes and standing monoliths, and the clan story of its founding. Drive on to Sohra.','Forest layers, mosses and epiphytes'],
-  ['Sohra → Tyrna → Nongriat','Down to the root bridges','A trek of about 3,500 steps down to the double-decker root bridge. Night in a Nongriat homestay, with a short evening walk for frogs and insects.','How rubber-fig roots are trained into bridges'],
-  ['Nongriat → Sohra','Waterfalls and caves','Morning at Rainbow Falls, then the climb out. Afternoon at Nohkalikai Falls, where the Ka Likai legend is set, and Mawsmai Cave.','Cave and limestone ecology'],
-  ['Sohra → Mawlynnong → Shnongpdeng','A village that runs itself','The Riwai root bridge and community-run Mawlynnong, then an evening by the clear Umngot river.','Community-led conservation'],
-  ['Shnongpdeng → Guwahati','Journals and certificates','Morning birding by the river, a journal review, field certificates and the drive to Guwahati.','Your 30-species journal']],
- inc:['AC tempo traveller throughout','5 nights in homestays and guesthouses, twin share, all meals','Canopy naturalist, local Khasi guides and a storyteller','All entry and guide fees','Field kit: journal, cloth bag, steel bottle','Travel insurance and field certificate'],
+{id:'mist',art:'mist',name:'Myths of the Mist',region:'Meghalaya',line:'Expedition',days:6,nights:5,gateway:'Guwahati',group:'8–12',price:35500,fitness:'Moderate: one long day of about 3,500 steps',interest:'culture',months:[0,1,2,3,9,10,11],monsoon:[],
+ hook:'From the famous root bridges to a fossil village and a community-run cave most visitors never reach',
+ found:[['Mawlyngbna','A hilltop fossil village near Mawsynram where residents run the trails, campsites and homestays themselves'],['Mawmluh cave walk','Cave tourism near Sohra run by a village co-operative that keeps daily visitor numbers low']],
+ optional:'An evening frog walk in Nongriat and a talk on how root bridges are grown, for anyone who wants them.',
+ tagline:'Six days from Meghalaya\'s famous root bridges to Khasi villages most travellers never reach.',
+ intro:'You walk the Mawphlang Sacred Forest, protected for centuries by one rule: nothing leaves. You descend about 3,500 steps to the double-decker living root bridge at Nongriat and sleep in the village below. Then the trip leaves the usual circuit: a cave walk run by the Mawmluh village co-operative, and a night in Mawlyngbna, a fossil village where the community runs the trails and homestays.',
+ itin:[['Guwahati → Shillong','Arrival and the first stories','Drive up to Shillong. In the evening a Khasi storyteller introduces the legends the trip will pass through, including U Thlen and Ka Likai.','Local life'],
+  ['Shillong → Mawphlang → Sohra','The sacred forest','A walk in Mawphlang Sacred Forest with a local guide, among moss, epiphytes and standing monoliths. Drive on to Sohra.','Wild'],
+  ['Sohra → Tyrna → Nongriat','Down to the root bridges','A trek of about 3,500 steps down to the double-decker root bridge, then a night in a Nongriat village homestay.','Wild','Evening frog and insect walk with the naturalist'],
+  ['Nongriat → Sohra','A cave the village runs','Morning at Rainbow Falls and the climb out. Afternoon cave walk with a guide from the Mawmluh co-operative, then Nohkalikai Falls, where the Ka Likai legend is set.','Found by Canopy'],
+  ['Sohra → Mawsynram → Mawlyngbna','The fossil village','Drive to Mawlyngbna, a hilltop village about 15 km from Mawsynram. Marine fossils in the limestone, the Mawsiangjroi crevice walk, and a night in a village homestay.','Found by Canopy'],
+  ['Mawlyngbna → Shillong → Guwahati','A slow morning','Breakfast with your hosts and a short walk to the village springs, then the drive to Guwahati via Shillong.','Slow']],
+ inc:['AC tempo traveller throughout','5 nights in village homestays and guesthouses, twin share, all meals','Canopy naturalist, local Khasi guides and a storyteller','All entry, cave and guide fees','Steel bottle and cloth bag for every traveller','Travel insurance'],
  exc:['Travel to and from Guwahati','Personal expenses and tips','Camera fees at sites'],
  cost:{'Stays and meals':12500,'Transport':4800,'Naturalist':4250,'Local guides and storyteller':830,'Entry fees and boating':600,'Insurance and field kit':700,'Contingency':1184},
  dates:['12 Dec 2026','16 Jan 2027','13 Feb 2027','13 Mar 2027','10 Apr 2027']},
-{id:'tiger',art:'tiger',name:'Tiger Country Field School',region:'Satpura, Madhya Pradesh',line:'Field Program',days:5,nights:4,gateway:'Bhopal',group:'20–30 students',price:24000,fitness:'Easy to moderate: walks of up to 3 hours',skills:['tracking','birding'],skillText:'Run a mini wildlife survey and present the findings',interest:'wildlife',months:[0,1,2,9,10,11],monsoon:[],
- tagline:'Five days learning a tiger forest on foot, by boat and by jeep.',
- intro:'Satpura offers jeep, boat and walking safaris, so students study the forest on foot, not only from a vehicle. Teams keep sighting logs, learn tracks and signs, read camera-trap images and hear how safari fees are shared with villages, then present a mini survey on the last day.',
- itin:[['Bhopal → Madhai','Into tiger country','Drive to Madhai, about 166 km. Evening briefing on Central Indian dry deciduous forest; field kits and survey teams assigned.','Survey design and data sheets'],
-  ['Madhai','Jeep safari and a village visit','Morning jeep safari in the core zone with a sighting log. Afternoon in a buffer village with an Eco-Development Committee.','Transect logging and conservation economics'],
-  ['Madhai','On foot and on the water','Boat across the Denwa to a guided walking safari. Afternoon boat safari for birds and crocodiles. Evening camera-trap workshop.','Pugmarks, scat and other signs'],
-  ['Madhai','Data day','A second jeep safari on a new route. Teams analyse data and present a mini survey; interaction with forest staff, subject to permission.','Data analysis and presentation'],
-  ['Madhai → Bhopal','Dawn birds and departure','Birding walk in the buffer, certificates, drive to Bhopal.','Bird identification basics']],
+{id:'tiger',art:'tiger',name:'Tiger Country Field School',region:'Satpura, Madhya Pradesh',line:'Field Program',days:5,nights:4,gateway:'Bhopal',group:'20–30 students',price:24000,fitness:'Easy to moderate: walks of up to 3 hours',interest:'wildlife',months:[0,1,2,9,10,11],monsoon:[],
+ hook:'Satpura, the quiet tiger reserve you can walk in, with a real mini survey for students',
+ found:[['Satpura Tiger Reserve','Quieter than Kanha or Bandhavgarh, and promoted as India\'s only walking-safari tiger reserve'],['A buffer village','An afternoon with an Eco-Development Committee, to hear how safari fees reach villages']],
+ optional:'Field Programs are learning-led by design: colleges book them for the fieldwork.',
+ tagline:'Five days in India\'s quiet tiger reserve, on foot, by boat and by jeep.',
+ intro:'Most college trips go to the famous parks. Satpura is quieter, and it allows jeep, boat and walking safaris, so students study the forest on foot, not only from a vehicle. Teams keep sighting logs, learn tracks and signs, read camera-trap images and hear how safari fees are shared with villages, then present a mini survey on the last day.',
+ itin:[['Bhopal → Madhai','Into tiger country','Drive to Madhai, about 166 km. Evening briefing on Central Indian dry deciduous forest; field kits and survey teams assigned.','Field study'],
+  ['Madhai','Jeep safari and a village visit','Morning jeep safari in the core zone with a sighting log. Afternoon in a buffer village with an Eco-Development Committee.','Found by Canopy'],
+  ['Madhai','On foot and on the water','Boat across the Denwa to a guided walking safari. Afternoon boat safari for birds and crocodiles. Evening camera-trap workshop.','Wild'],
+  ['Madhai','Data day','A second jeep safari on a new route. Teams analyse data and present a mini survey; interaction with forest staff, subject to permission.','Field study'],
+  ['Madhai → Bhopal','Dawn birds and departure','Birding walk in the buffer, certificates, drive to Bhopal.','Slow']],
  inc:['Bus throughout','4 nights in a budget eco-camp, triple share, all meals','Two naturalists (one per 15 students)','2 jeep safaris, 1 walking safari, 1 boat safari with park guides','Eco-Development Committee talk','Field kit, insurance, certificates','Two faculty places free'],
  exc:['Travel to and from Bhopal','Personal expenses and tips','Camera fees'],
  cost:{'Stays and meals':8800,'Naturalists':2704,'Jeep, walking and boat safaris':2700,'Transport':1800,'Faculty places':913,'Insurance, kit and guest talk':900,'Contingency':891},
  dates:['On request: December–January','On request: February–March','On request: October–November']},
-{id:'kumaon',art:'kumaon',card:'kumaon-bird',name:'Birds of Kumaon',region:'Sattal–Pangot, Uttarakhand',line:'Expedition',days:4,nights:3,gateway:'Delhi',group:'8–10',price:23500,fitness:'Easy: forest walks on roads and trails',skills:['birding','photo'],skillText:'Identify 40 Himalayan birds, log your first eBird checklist and take ethical bird photographs',interest:'birds',months:[0,1,2,3,4,5,9,10,11],monsoon:[],
- tagline:'A long weekend that turns you into a birder.',
- intro:'The Naina Devi reserve around Pangot has more than 580 recorded bird species, and Sattal is a seven-hour drive from Delhi. In four days you learn binoculars, field marks and calls, photograph birds without disturbing them, and leave with your first eBird checklist.',
- itin:[['Delhi → Sattal','Lakes and feeders','6 am start, Sattal by afternoon. Evening at a bird feeder that draws more than 30 Himalayan species.','Using binoculars; field marks'],
-  ['Sattal','Dawn walk and photography','Dawn walk around the lakes and Chaafi village for Crested Kingfisher and Brown Dipper. Afternoon photography workshop.','Bird photography and its ethics'],
-  ['Sattal → Pangot','Kilbury Road to Vinayak Point','Bird the mixed flocks along Kilbury Road, then Vinayak Point at dusk, known for Cheer and Kalij Pheasants.','Calls and songs'],
-  ['Pangot → Delhi','Woodpecker Point and your checklist','Dawn at Woodpecker Point, an eBird checklist session, certificates and the drive home.','Logging data on eBird']],
- inc:['AC tempo traveller from Delhi and back','3 nights in birding lodges, twin share, all meals','Canopy naturalist and a local bird guide','Reserve entry and loaner binoculars','Checklist card, journal, insurance, certificate'],
+{id:'kumaon',art:'kumaon',card:'kumaon-bird',name:'Birds of Kumaon',region:'Sattal–Pangot, Uttarakhand',line:'Expedition',days:4,nights:3,gateway:'Delhi',group:'8–10',price:23500,fitness:'Easy: forest walks on roads and trails',interest:'birds',months:[0,1,2,3,4,5,9,10,11],monsoon:[],
+ hook:'Quiet lakes, a village walk with a local bird guide and pheasants at dusk, a long weekend from Delhi',
+ found:[['Chaafi village','A riverside village below Sattal, walked slowly with a local bird guide'],['Kilbury Road','A quiet forest road above Nainital, birded on foot instead of from a car']],
+ optional:'A bird photography walk and your first eBird checklist with the naturalist, for anyone who wants them.',
+ tagline:'Quiet lakes, Himalayan birds and village trails, a long weekend from Delhi.',
+ intro:'The Naina Devi reserve around Pangot has more than 580 recorded bird species, and Sattal is a seven-hour drive from Delhi. We stay on the quiet side of the hills: lakeside feeders, a morning in Chaafi village with a local bird guide, Kilbury Road on foot and dusk at Vinayak Point. Loaner binoculars are in every kit.',
+ itin:[['Delhi → Sattal','Lakes and feeders','6 am start, Sattal by afternoon. Evening at a bird feeder that draws more than 30 Himalayan species.','Slow'],
+  ['Sattal','Chaafi village','Dawn walk around the lakes, then Chaafi village with a local bird guide, looking for Crested Kingfisher and Brown Dipper along the river.','Found by Canopy','Bird photography walk with the naturalist'],
+  ['Sattal → Pangot','Kilbury Road to Vinayak Point','Walk the mixed flocks along Kilbury Road, then Vinayak Point at dusk, known for Cheer and Kalij Pheasants.','Wild'],
+  ['Pangot → Delhi','Woodpecker Point','Dawn at Woodpecker Point and a slow breakfast before the drive home.','Slow','Log your first eBird checklist with the naturalist']],
+ inc:['AC tempo traveller from Delhi and back','3 nights in birding lodges, twin share, all meals','Canopy naturalist and a local bird guide','Reserve entry and loaner binoculars','Bird checklist card and travel insurance'],
  exc:['Personal expenses and tips','Camera fees'],
  cost:{'Stays and meals':8000,'Transport from Delhi':3000,'Naturalist':2800,'Local bird guide':600,'Entry, kit, binoculars, insurance':1100,'Contingency':775},
  dates:['25 Dec 2026','22 Jan 2027','26 Feb 2027','26 Mar 2027','30 Apr 2027','28 May 2027']},
-{id:'agumbe',art:'agumbe',name:'Rainforest Nights',region:'Agumbe, Western Ghats',line:'Expedition',days:5,nights:4,gateway:'Mangaluru',group:'8–10',price:28900,fitness:'Moderate: night walks on uneven, wet trails',skills:['herping','photo'],skillText:'Identify 15 frogs and reptiles by photo and call, and practise ethical macro photography',interest:'night',months:[0,1,2,3,4,9,10,11],monsoon:[5,6,7,8],
- tagline:'Three night walks in India\'s king cobra country.',
- intro:'Agumbe is known as India\'s king cobra capital, and at night its forest fills with frog and cricket calls. With partner naturalists you walk three nights, record calls, learn to photograph small creatures without harming them, and spend your days on bird walks and waterfall trails.',
- itin:[['Mangaluru → Agumbe','Up the ghats','Drive into the Western Ghats. Evening briefing on rainforest safety and ethics; first night walk.','Finding frogs by call'],
-  ['Agumbe','Birds by day, calls by night','Dawn bird walk for Malabar Trogon and hornbills; a stream walk. Evening king cobra conservation film and talk; second night walk.','Recording and matching frog calls'],
-  ['Agumbe','Hills and macro','Trek to Kundadri hill and a waterfall viewpoint. Afternoon macro photography workshop.','Macro photography and its ethics'],
-  ['Agumbe','Macaques and the last night','Morning nature walk for lion-tailed macaques. Photo-ID session on the week\'s finds; third night walk.','Reptile and amphibian identification'],
-  ['Agumbe → Mangaluru','Sunrise and certificates','Sunrise birding, a 15-species ID test, certificates and the drive to Mangaluru.','Your 15-species ID test']],
- inc:['AC tempo traveller from Mangaluru','4 nights in rainforest tents or homestays, twin share, all meals','Canopy naturalist','7 guided activities: 3 night walks, 3 day walks, 1 film talk','Permits','Field kit with red-filter torch, insurance, certificate'],
+{id:'agumbe',art:'agumbe',name:'Rainforest Nights',region:'Agumbe, Western Ghats',line:'Expedition',days:5,nights:4,gateway:'Mangaluru',group:'8–10',price:28900,fitness:'Moderate: night walks on uneven, wet trails',interest:'night',months:[0,1,2,3,4,9,10,11],monsoon:[5,6,7,8],
+ hook:'Night walks in king cobra country, a quiet temple hilltop and rainforest homestays',
+ found:[['Kundadri hill','A rock hilltop near Agumbe with an old Jain temple and wide views over the Ghats'],['Rainforest homestays','Small family-run stays inside the forest belt, chosen and checked in person']],
+ optional:'A macro photography session and a frog-call recording walk with the naturalist, for anyone who wants them.',
+ tagline:'Night walks, a misty hilltop and quiet homestays in king cobra country.',
+ intro:'Agumbe is known as India\'s king cobra capital, and at night its forest fills with frog and cricket calls. With partner naturalists you walk three nights, spend days on bird walks and waterfall trails, climb Kundadri hill for the view over the Ghats, and sleep in small rainforest homestays.',
+ itin:[['Mangaluru → Agumbe','Up the ghats','Drive into the Western Ghats. Evening briefing on rainforest safety and ethics; first night walk.','Wild'],
+  ['Agumbe','Birds by day, calls by night','Dawn bird walk for Malabar Trogon and hornbills; a stream walk. Evening king cobra conservation film and talk; second night walk.','Wild','Frog-call recording walk with the naturalist'],
+  ['Agumbe','Kundadri hill','Climb Kundadri hill to its old Jain temple and the view over the Ghats; a waterfall stop on the way back.','Found by Canopy','Macro photography session in the afternoon'],
+  ['Agumbe','Village and forest','Morning walk for lion-tailed macaques, lunch with your homestay family, an easy afternoon; third night walk.','Local life'],
+  ['Agumbe → Mangaluru','Sunrise','Sunrise birding and a slow breakfast, then the drive to Mangaluru.','Slow']],
+ inc:['AC tempo traveller from Mangaluru','4 nights in rainforest homestays or tents, twin share, all meals','Canopy naturalist','7 guided activities: 3 night walks, 3 day walks, 1 film talk','Permits','Red-filter torch and travel insurance'],
  exc:['Travel to and from Mangaluru','Personal expenses and tips','Camera fees'],
  cost:{'Stays and meals':10000,'Naturalist':3500,'Guided walks and talks':2450,'Transport':2250,'Permits, insurance, kit':1000,'Contingency':960},
- dates:['18 Dec 2026','8 Jan 2027','19 Feb 2027','19 Mar 2027','16 Apr 2027','16 Jul 2027 (monsoon edition)']}
-];
+ dates:['18 Dec 2026','8 Jan 2027','19 Feb 2027','19 Mar 2027','16 Apr 2027','16 Jul 2027 (monsoon edition)']}];
 
 /* ---------- scenes ---------- */
 function rnd(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
@@ -1075,7 +1180,7 @@ function paintArt(root=document){root.querySelectorAll('.art[data-k]').forEach(e
 /* ---------- cards ---------- */
 const CAPS={mist:{group:12,dep:10,ceil:120,plan:100},kumaon:{group:10,dep:12,ceil:120,plan:120},agumbe:{group:10,dep:8,ceil:80,plan:80},tiger:{group:30,dep:10,ceil:300,plan:250}};
 const capTxt=t=>t.id==='tiger'?'Groups of 15 · 10 a season':`Max ${CAPS[t.id].group} · ${CAPS[t.id].dep} departures a season`;
-const card=t=>`<a class="card trip-card" href="#${t.id}"><div class="art" data-k="${t.card||t.art}"><span class="badge">${capTxt(t)}</span></div><div class="body"><span class="muted small">${esc(t.region)} · ${esc(t.line)}</span><h3>${esc(t.name)}</h3><p class="small" style="margin:0">${esc(t.tagline)}</p><div class="meta"><span>${t.days} days</span><span>From ${esc(t.gateway)}</span><span>Group ${esc(t.group)}</span></div><div class="foot"><span class="price">${inr(t.price)}</span><span class="btn btn-o" style="min-height:40px">View trip</span></div></div></a>`;
+const card=t=>`<a class="card trip-card" href="#${t.id}"><div class="art" data-k="${t.card||t.art}"><span class="badge">${capTxt(t)}</span></div><div class="body"><span class="muted small">${esc(t.region)} · ${esc(t.line)}</span><h3>${esc(t.name)}</h3><p class="small" style="margin:0">${esc(t.tagline)}</p><span class="found-chip">Found by Canopy: ${t.found.map(f=>esc(f[0])).join(', ')}</span><div class="meta"><span>${t.days} days</span><span>From ${esc(t.gateway)}</span><span>Group ${esc(t.group)}</span></div><div class="foot"><span class="price">${inr(t.price)}</span><span class="btn btn-o" style="min-height:40px">View trip</span></div></div></a>`;
 document.getElementById('homeTrips').innerHTML=TRIPS.map(card).join('');
 
 /* calendar */
@@ -1090,13 +1195,13 @@ const fMonth=document.getElementById('fMonth');fMonth.innerHTML=monthOpts(true);
 let qI=null;
 function planner(){const out=document.getElementById('qResult');if(!qI){out.classList.remove('show');return}const m=qMonth.value;let t=TRIPS.find(x=>x.interest===qI);let note='';
  if(m!=='any'){const mi=+m;const runs=x=>x.months.includes(mi)||x.monsoon.includes(mi);if(!runs(t)){const alt=TRIPS.find(x=>runs(x)&&x.id!=='tiger');note=`<p class="small muted">${esc(t.name)} doesn't run in that month${alt?`, so we suggest the closest fit instead`:''}.</p>`;if(alt)t=alt}}
- out.innerHTML=`${note}<p style="margin:0 0 6px"><b>Your trip: ${esc(t.name)}</b> · ${esc(t.region)}</p><p class="small">${esc(t.skillText)}.</p><a class="btn btn-a" href="#${t.id}">See this trip</a>`;out.classList.add('show')}
+ out.innerHTML=`${note}<p style="margin:0 0 6px"><b>Your trip: ${esc(t.name)}</b> · ${esc(t.region)}</p><p class="small">${esc(t.hook)}.</p><a class="btn btn-a" href="#${t.id}">See this trip</a>`;out.classList.add('show')}
 document.getElementById('qInterest').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qI=b.dataset.v;document.querySelectorAll('#qInterest .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));planner()});
 qMonth.addEventListener('change',planner);
 
 /* expeditions filter */
 let fS='all';
-function renderExp(){const m=fMonth.value;const list=TRIPS.filter(t=>t.line==='Expedition'&&(fS==='all'||t.skills.includes(fS))&&(m==='any'||t.months.includes(+m)||t.monsoon.includes(+m)));document.getElementById('expGrid').innerHTML=list.map(card).join('');document.getElementById('expEmpty').style.display=list.length?'none':'block';paintArt(document.getElementById('expGrid'))}
+function renderExp(){const m=fMonth.value;const list=TRIPS.filter(t=>t.line==='Expedition'&&(fS==='all'||t.interest===fS)&&(m==='any'||t.months.includes(+m)||t.monsoon.includes(+m)));document.getElementById('expGrid').innerHTML=list.map(card).join('');document.getElementById('expEmpty').style.display=list.length?'none':'block';paintArt(document.getElementById('expGrid'))}
 document.getElementById('fSkill').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fS=b.dataset.v;document.querySelectorAll('#fSkill .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderExp()});
 fMonth.addEventListener('change',renderExp);
 renderExp();
@@ -1109,9 +1214,9 @@ function tripPage(t){const total=Object.values(t.cost).reduce((a,b)=>a+b,0);cons
  <div class="band"><div class="wrap trip-layout"><div>
   <div class="facts"><div><small>Duration</small><b>${t.days}D / ${t.nights}N</b></div><div><small>Gateway</small><b>${esc(t.gateway)}</b></div><div><small>Group size</small><b>${esc(t.group)}</b></div><div><small>Fitness</small><b>${esc(t.fitness.split(':')[0])}</b></div><div><small>Season cap</small><b>${CAPS[t.id].ceil} ${t.line==='Expedition'?'travellers':'students'}</b></div></div>
   <h2 style="margin-top:32px">The journey</h2><p class="lede">${esc(t.intro)}</p>
-  <div class="card" style="margin:20px 0"><div class="body"><b>The skill you leave with</b><p style="margin:0">${esc(t.skillText)}.</p><p class="small muted" style="margin:0">Fitness: ${esc(t.fitness)}.</p></div></div>
-  <h2 id="itinerary">Day by day</h2><div class="row" style="margin-bottom:12px"><button class="chip" id="openAll">Open all days</button></div>
-  <div class="days">${t.itin.map((d,i)=>`<div class="day"${i===0?' open':''}><button aria-expanded="${i===0}"><span class="dn">Day ${i+1}</span><span><span class="dt">${esc(d[1])}</span><span class="dr">${esc(d[0])}</span></span><span class="pl">+</span></button><div class="dc"><p>${esc(d[2])}</p><span class="skill">Skill: ${esc(d[3])}</span></div></div>`).join('')}</div>
+  <div class="card" style="margin:20px 0"><div class="body"><span class="eyebrow" style="margin-bottom:4px">Found by Canopy on this trip</span>${t.found.map(f=>`<p style="margin:6px 0 0"><b>${esc(f[0])}:</b> ${esc(f[1])}.</p>`).join('')}<p class="small muted" style="margin:12px 0 0">${t.line==='Expedition'?'Want more depth? ':''}${esc(t.optional)}</p><p class="small muted" style="margin:4px 0 0">Fitness: ${esc(t.fitness)}.</p></div></div>
+  <h2 id="itinerary">Day by day</h2><p class="muted small" style="margin-top:-6px">Each day is tagged: Wild, Local life, Slow, or Found by Canopy for places you won't find online.</p><div class="row" style="margin-bottom:12px"><button class="chip" id="openAll">Open all days</button></div>
+  <div class="days">${t.itin.map((d,i)=>`<div class="day"${i===0?' open':''}><button aria-expanded="${i===0}"><span class="dn">Day ${i+1}</span><span><span class="dt">${esc(d[1])}</span><span class="dr">${esc(d[0])}</span></span><span class="pl">+</span></button><div class="dc"><p>${esc(d[2])}</p><span class="dtype ${({'Found by Canopy':'t-found','Slow':'t-slow','Local life':'t-local'})[d[3]]||''}">${esc(d[3])}</span>${d[4]?`<span class="opt">Optional: ${esc(d[4])}</span>`:''}</div></div>`).join('')}</div>
   <div class="lists" style="margin-top:32px"><div><h3>Included</h3><ul>${t.inc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Not included</h3><ul>${t.exc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
   <h2 style="margin-top:32px">Where your money goes</h2><p class="muted">Per traveller, from our costing sheet for a full group. Prices are before 5% GST.</p>
   <div class="bars">${rows.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span class="tr"><i style="width:${(v/max*100).toFixed(1)}%"></i></span><em>${inr(v)}</em></div>`).join('')}</div>
@@ -1149,7 +1254,7 @@ demoForm('cForm','cOk',()=>`Thanks, ${document.getElementById('cName').value.tri
 document.getElementById('cTrip').innerHTML=TRIPS.map(t=>`<option>${esc(t.name)}</option>`).join('')+'<option>Not sure yet</option>';
 
 /* lifecycle, risks, commitments, team, faq */
-const LIFE=[['Enquiry','Website or WhatsApp. We reply within 4 working hours with itinerary, price and dates.'],['Booking','30% deposit online; you sign the waiver and medical declaration.'],['Supplier confirmation','Rooms and vehicles confirmed; park permits booked as soon as booking opens.'],['Go or no-go, 30 days out','The trip runs once the minimum group is met. Balance due.'],['Pre-trip briefing, 14 days out','Online call and a PDF pack: kit, fitness, the skill and the code of conduct.'],['Final checks, 3 days out','Rooming list, driver details, weather check, emergency contacts shared.'],['On the trip','The naturalist runs each day and checks in with operations every evening.'],['Last day','Skill check, field certificates and the feedback form.'],['A week later','Partners paid; your photos and species list sent; a review request.'],['Two weeks later','We review feedback, incidents and costs, and improve the itinerary.']];
+const LIFE=[['Before any trip: scouting','Every new place is visited in person and scored on our five partner tests. Only places that pass join the Canopy Atlas.'],['Enquiry','Website or WhatsApp. We reply within 4 working hours with itinerary, price and dates.'],['Booking','30% deposit online; you sign the waiver and medical declaration.'],['Supplier confirmation','Rooms and vehicles confirmed; park permits booked as soon as booking opens.'],['Go or no-go, 30 days out','The trip runs once the minimum group is met. Balance due.'],['Pre-trip briefing, 14 days out','Online call and a PDF pack: kit, fitness, the route and the code of conduct.'],['Final checks, 3 days out','Rooming list, driver details, weather check, emergency contacts shared.'],['On the trip','The naturalist runs each day and checks in with operations every evening.'],['Last day','A slow morning, the feedback form, and a goodbye to your hosts.'],['A week later','Partners paid; your photos and species list sent; a review request.'],['Two weeks later','We review feedback, incidents and costs, and improve the itinerary.']];
 document.getElementById('lifecycle').innerHTML=LIFE.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
 const RISKS=[['Slip or fall on steep steps','Nongriat trek','Fitness stated at booking, trekking poles, slow pace, no trek in heavy rain','First aid; local porters carry an injured traveller out; transfer to Sohra or Shillong'],['Close wildlife encounter on foot','Satpura walking safari','Park guide leads; the group stays together; rules briefed','Follow the guide; withdraw calmly'],['Snakebite','Agumbe night walks','No handling; boots and long trousers; stay on trails','Immobilise the limb, no tourniquet; drive to the antivenom hospital on the emergency sheet'],['Sudden park closure','Any reserve','Watch park notices; keep alternative zones ready','Switch zone or reserve; refund the safari share'],['Heavy rain or landslide','Meghalaya, Agumbe','Season windows; weather checks 3 days out and daily','Indoor backup day: caves, museums, craft sessions'],['Cold and snow','Pangot in January','Thermal layers on the kit list','Keep to lower trails around Sattal']];
 document.querySelector('#risks tbody').innerHTML=RISKS.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
@@ -1157,7 +1262,7 @@ const COMMIT=[['40%+','of every trip\'s cost paid to businesses owned in the hos
 document.getElementById('commit').innerHTML=COMMIT.map(([n,a,b])=>`<div class="card"><div class="body"><span style="font:650 40px Fraunces,serif;color:var(--moss)">${esc(n)}</span><p style="margin:0">${esc(a)}</p><p class="note" style="margin:0">Measured by: ${esc(b)}</p></div></div>`).join('');
 const TEAM=[['Head of Product and Partnerships','Designs and tests every itinerary; signs rate agreements with homestays, transport and local guides.'],['Head of Operations and Safety','Owns every departure: permits, rosters, safety procedures and incident handling.'],['Head of Sales and Marketing','Runs the website, social media and university outreach; turns enquiries into trips.'],['Head of Finance and Technology','Costing, pricing, GST, payments and the booking system.']];
 document.getElementById('team').innerHTML=TEAM.map(([a,b])=>`<div class="card"><div class="body"><div style="width:56px;height:56px;border-radius:50%;background:var(--moss);display:grid;place-items:center;color:#fff;font:650 22px Fraunces,serif">${a.split(' ')[2][0]}</div><h3 style="margin-top:8px">${esc(a)}</h3><p class="small" style="margin:0">${esc(b)}</p></div></div>`).join('');
-const FAQ=[['How fit do I need to be?','Each trip page states its fitness level. Birds of Kumaon is easy. Myths of the Mist includes one long day of about 3,500 steps down to Nongriat and back up. Rainforest Nights involves wet, uneven trails at night.'],['Can I join on my own?','Yes. Most of our travellers come solo or in pairs. We pair solo travellers of the same gender in twin rooms; a single room can be arranged where available at extra cost.'],['Is GST included in the price?','No. Prices are before GST, which is 5% on tour packages. Each trip page shows the total with GST.'],['What is included?','Stays, all meals, transport from the gateway city, the naturalist, local guides, entry and safari fees, a field kit and travel insurance. Travel to the gateway city is not included.'],['Will I definitely see a tiger?','No one can promise that, and we never will. The Satpura program is built so the trip is worth it without a sighting: tracks, birds, the river and the forest itself.'],['Do you run trips in the monsoon?','Yes, monsoon editions run in Agumbe (frog breeding season) and in Meghalaya for waterfalls. Central Indian parks close from July to September.'],['What happens if a trip is cancelled?','If we cancel because the minimum group is not met or a park closes, you get a full refund or a free move to another date.'],['Do I need my own binoculars or camera?','No. Loaner binoculars come with Birds of Kumaon. Any phone camera works for the workshops; bring your own camera if you have one.'],['How do you choose your local partners?','Every partner is scored on safety, local ownership, environmental practice, service and fair terms. We sign only those averaging 3.5 out of 5 or more.'],['Isn\'t ecotourism just greenwashing?','Often it is, which is why we publish numbers instead of labels. Every trip page shows where each rupee goes, the Canopy Code page lists our caps and rules, and we publish five measured figures each year. We never claim a trip is carbon neutral or has zero impact.'],['Don\'t more tourists harm the forest?','Yes, beyond a point. That is why every trip has a hard cap per group and per season, and why we favour buffer zones, quieter reserves and off-peak dates over the busiest core zones. When a season sells out, we do not add departures.'],['Why not book an eco-resort directly?','You can, and a stay is part of what we book. What we add is the trip around it: a naturalist, a skill curriculum and field certificate, local guides, permits, transport, insurance and a safety plan across four regions, all checked against the same standards.'],['Can my college book a custom program?','Yes. Field Programs are built for groups of 20 to 30 students, with two faculty places free. Request a proposal on the Field Programs page.']];
+const FAQ=[['How fit do I need to be?','Each trip page states its fitness level. Birds of Kumaon is easy. Myths of the Mist includes one long day of about 3,500 steps down to Nongriat and back up. Rainforest Nights involves wet, uneven trails at night.'],['Can I join on my own?','Yes. Most of our travellers come solo or in pairs. We pair solo travellers of the same gender in twin rooms; a single room can be arranged where available at extra cost.'],['Is GST included in the price?','No. Prices are before GST, which is 5% on tour packages. Each trip page shows the total with GST.'],['What is included?','Stays, all meals, transport from the gateway city, the naturalist, local guides, entry and safari fees, a field kit and travel insurance. Travel to the gateway city is not included.'],['Will I definitely see a tiger?','No one can promise that, and we never will. The Satpura program is built so the trip is worth it without a sighting: tracks, birds, the river and the forest itself.'],['Do you run trips in the monsoon?','Yes, monsoon editions run in Agumbe (frog breeding season) and in Meghalaya for waterfalls. Central Indian parks close from July to September.'],['What happens if a trip is cancelled?','If we cancel because the minimum group is not met or a park closes, you get a full refund or a free move to another date.'],['Do I need my own binoculars or camera?','No. Loaner binoculars come with Birds of Kumaon. Any phone camera works for the optional photography sessions; bring your own camera if you have one.'],['How do you choose your local partners?','Every partner is scored on safety, local ownership, environmental practice, service and fair terms. We sign only those averaging 3.5 out of 5 or more.'],['Isn\'t ecotourism just greenwashing?','Often it is, which is why we publish numbers instead of labels. Every trip page shows where each rupee goes, the Canopy Code page lists our caps and rules, and we publish five measured figures each year. We never claim a trip is carbon neutral or has zero impact.'],['Don\'t more tourists harm the forest?','Yes, beyond a point. That is why every trip has a hard cap per group and per season, and why we favour buffer zones, quieter reserves and off-peak dates over the busiest core zones. When a season sells out, we do not add departures.'],['Why not book an eco-resort directly?','You can, if you can find it. Many of the places we use have no website or online booking. We find them, check them in person, and add everything around them: a naturalist, local guides, permits, transport, insurance and a safety plan.'],['What does "Found by Canopy" mean?','A place from our Canopy Atlas that most travellers will not find online, such as Mawlyngbna in Meghalaya or Chaafi village in Kumaon. Every trip has at least one, and each was visited and scored by our team before it went on an itinerary.'],['Do I have to attend the naturalist sessions?','No. Expeditions offer optional sessions, such as frog walks or bird photography, for anyone who wants more depth. Skip them and enjoy the evening. Field Programs for colleges are learning-led by design.'],['Can my college book a custom program?','Yes. Field Programs are built for groups of 20 to 30 students, with two faculty places free. Request a proposal on the Field Programs page.']];
 const fl=document.getElementById('faqList');fl.innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 document.getElementById('faqQ').addEventListener('input',e=>{const v=e.target.value.toLowerCase().trim();let n=0;fl.querySelectorAll('details').forEach((d,i)=>{const hit=!v||(FAQ[i][0]+' '+FAQ[i][1]).toLowerCase().includes(v);d.style.display=hit?'':'none';if(hit)n++;if(v&&hit)d.open=true});document.getElementById('faqNone').style.display=n?'none':'block'});
 
@@ -1169,7 +1274,7 @@ const CRIT=[
  ['The money never reaches local people','Leakage','Local first. At least 40% of every trip\'s cost goes to businesses owned in the host area: homestays, guides and drivers.',['A guide from the local community on every trip, paid a fixed fee per day.','Partners are scored on local ownership before we sign them.','2% of every booking goes to a named conservation partner in that region.'],'#ledger','See the local share'],
  ['Tourists disturb wildlife','Disturbance','A written field code, briefed before every trip and enforced by the naturalist.',['No baiting, no playback calls, no handling of animals.','Red-filter torches on night walks; no flash at close range.','No chasing sightings and no crowding around other vehicles.'],'#fieldcode','Read the field code'],
  ['Anyone can call themselves an eco operator','Credibility','Outside checks, not self-praise.',['We will seek Ministry of Tourism approval; approved operators sign a pledge on Safe & Honourable Tourism and Sustainable Tourism.','We are working toward Travel for LiFE certification.','Every trip\'s species list goes to eBird or iNaturalist, where anyone can see it.'],'#checks','See the roadmap'],
- ['Tour operators are just middlemen','Value added','We design what a stay cannot: the learning, the safety and the whole journey.',['Every trip has a skill curriculum, a skill check on the last day and a field certificate, designed by our naturalists.','One booking covers permits, stays, transport, insurance and a written safety plan in four regions.','From Year 2, the Canopy Naturalist Fellowship trains local young people as paid naturalists.'],'#how-we-work','How we run a trip']];
+ ['Tour operators are just middlemen','Value added','We do what neither side can do alone: find and check hidden places, and bring them the right travellers.',['Every place in the Canopy Atlas is visited in person and scored before anyone books it.','Hosts with no website get bookings, advance payment and photos; travellers get one booking for permits, stays, transport, insurance and a safety plan.','From Year 2, the Canopy Naturalist Fellowship trains local young people as paid naturalists.'],'#atlas','See the Canopy Atlas']];
 const ct=document.getElementById('critTabs'),cp=document.getElementById('critPanel');
 ct.innerHTML=CRIT.map((c,i)=>`<button role="tab" id="ctab${i}" aria-controls="critPanel" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(c[0])}<small>${esc(c[1])}</small></button>`).join('');
 function showCrit(i){const c=CRIT[i];ct.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});cp.innerHTML=`<div class="panel" role="tabpanel" aria-labelledby="ctab${i}"><span class="eyebrow">Our rule</span><p class="rule">${esc(c[2])}</p><span class="eyebrow">How it works</span><ul>${c[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="proof" href="${c[4]}">${esc(c[5])} →</a></div>`}
@@ -1226,10 +1331,10 @@ snav.innerHTML=SL.map(([,c],i)=>`<button aria-label="Photo ${i+1}: ${esc(c)}"></
 let si=0,stimer;function show(i){si=i;slides.querySelectorAll('img').forEach((im,j)=>im.classList.toggle('on',j===i));snav.querySelectorAll('button').forEach((b,j)=>{b.classList.remove('on');if(j===i){void b.offsetWidth;b.classList.add('on')}b.setAttribute('aria-current',j===i)});scap.textContent=SL[i][1];clearTimeout(stimer);if(!RM)stimer=setTimeout(()=>show((si+1)%SL.length),6000)}
 snav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...snav.children].indexOf(b))});
 show(0);
-const ROT=['learn birds by their calls','read tiger tracks on foot','find frogs by torchlight','walk a forest where nothing may leave'];
+const ROT=['sleep in a fossil village in Meghalaya','walk a quiet tiger forest on foot','bird a Himalayan village with a local guide','find frogs by torchlight in the Ghats'];
 let ri=0;const rot=document.getElementById('rot');
 if(!RM)setInterval(()=>{if(document.hidden)return;rot.classList.add('out');setTimeout(()=>{ri=(ri+1)%ROT.length;rot.textContent=ROT[ri];rot.classList.remove('out')},350)},3400);
-const MQ=['Birding by ear','Reading pugmarks','Macro photography','Field journaling','Frog calls at night','Khasi legends','eBird checklists','Camera-trap reading','Living root bridges','Small groups only'];
+const MQ=['Off the feed','Village homestays','Community-run caves','Walking safaris','Fossil villages','Night walks','Local guides','Checked in person','Small groups only','Fully planned'];
 document.getElementById('mq').innerHTML=[...MQ,...MQ].map(x=>`<span>${esc(x)}</span>`).join('');
 
 /* menu */
